@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -8,6 +9,8 @@ public class IzdavacDAO
     private readonly List<Izdavac> _izdavaci;
     private readonly Storage<Izdavac> _storage;
     private readonly AutorDAO _autorDao;
+
+    public Subject IzdavacSubject { get; } = new Subject();
 
     public IzdavacDAO(AutorDAO autorDao)
     {
@@ -38,6 +41,7 @@ public class IzdavacDAO
         izdavac.Id = GenerateId();
         _izdavaci.Add(izdavac);
         _storage.Save(_izdavaci);
+        IzdavacSubject.NotifyObservers();
         return izdavac;
     }
 
@@ -52,6 +56,7 @@ public class IzdavacDAO
         stariIzdavac.Naziv = izdavac.Naziv;
 
         _storage.Save(_izdavaci);
+        IzdavacSubject.NotifyObservers();
         return stariIzdavac;
     }
 
@@ -63,6 +68,7 @@ public class IzdavacDAO
 
         _izdavaci.Remove(izdavac);
         _storage.Save(_izdavaci);
+        IzdavacSubject.NotifyObservers();
         return izdavac;
     }
 
@@ -74,6 +80,7 @@ public class IzdavacDAO
         izdavac.Sef = autor;
         izdavac.SefId = autor.Id;
         _storage.Save(_izdavaci);
+        IzdavacSubject.NotifyObservers();
         return true;
     }
 
@@ -99,7 +106,11 @@ public class IzdavacDAO
             promijenjeno = true;
         }
 
-        if (promijenjeno) _storage.Save(_izdavaci);
+        if (promijenjeno)
+        {
+            _storage.Save(_izdavaci);
+            IzdavacSubject.NotifyObservers();
+        }
     }
 
     public List<Izdavac> GetAllIzdavaci()

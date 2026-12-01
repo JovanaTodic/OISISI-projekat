@@ -6,10 +6,12 @@ public class ListaZeljaDAO
 {
     private readonly Storage<ListaZeljaStavka> _storage = new("lista_zelja.txt");
     private readonly PosetilacDAO _posetilacDao;
+    private readonly KnjigaDAO _knjigaDao;
 
     public ListaZeljaDAO(PosetilacDAO posetilacDao, KnjigaDAO knjigaDao)
     {
         _posetilacDao = posetilacDao;
+        _knjigaDao = knjigaDao;
         foreach (ListaZeljaStavka s in _storage.Load())
         {
             Posetilac? p = posetilacDao.GetPosetilacById(s.PosetilacId);
@@ -59,5 +61,7 @@ public class ListaZeljaDAO
             .SelectMany(p => p.ListaZelja.Select(k => new ListaZeljaStavka(p.Id, k.Id)))
             .ToList();
         _storage.Save(stavke);
+        _posetilacDao.PosetilacSubject.NotifyObservers();
+        _knjigaDao.KnjigaSubject.NotifyObservers();
     }
 }

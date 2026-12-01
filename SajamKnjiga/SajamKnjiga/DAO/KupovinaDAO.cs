@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -7,6 +8,8 @@ public class KupovinaDAO
 {
     private readonly List<Kupovina> _kupovine;
     private readonly Storage<Kupovina> _storage;
+
+    public Subject KupovinaSubject { get; } = new Subject();
 
     public KupovinaDAO()
     {
@@ -30,6 +33,7 @@ public class KupovinaDAO
         kupovina.Id = GenerateId();
         _kupovine.Add(kupovina);
         _storage.Save(_kupovine);
+        KupovinaSubject.NotifyObservers();
         return kupovina;
     }
 
@@ -44,6 +48,7 @@ public class KupovinaDAO
         staraKupovina.Komentar = kupovina.Komentar;
 
         _storage.Save(_kupovine);
+        KupovinaSubject.NotifyObservers();
         return staraKupovina;
     }
 
@@ -52,6 +57,7 @@ public class KupovinaDAO
     {
         _kupovine.RemoveAll(k => k.KnjigaId == id);
         _storage.Save(_kupovine);
+        KupovinaSubject.NotifyObservers();
     }
 
     public Kupovina? RemoveKupovina(int id)
@@ -61,6 +67,7 @@ public class KupovinaDAO
 
         _kupovine.Remove(kupovina);
         _storage.Save(_kupovine);
+        KupovinaSubject.NotifyObservers();
         return kupovina;
     }
 
@@ -69,6 +76,7 @@ public class KupovinaDAO
     {
         _kupovine.RemoveAll(k => k.PosetilacId == posetilacId);
         _storage.Save(_kupovine);
+        KupovinaSubject.NotifyObservers();
     }
 
     public Kupovina? GetKupovinaById(int id)

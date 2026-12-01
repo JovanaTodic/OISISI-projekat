@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -7,6 +8,8 @@ public class AdresaDAO
 {
    private readonly List<Adresa> _adresa;
    private readonly Storage<Adresa> _storage;
+
+    public Subject AdresaSubject { get; } = new Subject();
 
 
     public AdresaDAO()
@@ -33,6 +36,7 @@ public class AdresaDAO
         adresa.Id = GenerateId();
         _adresa.Add(adresa);
         _storage.Save(_adresa);
+        AdresaSubject.NotifyObservers();
         return adresa;
     }
 
@@ -48,6 +52,7 @@ public class AdresaDAO
 
 
         _storage.Save(_adresa);
+        AdresaSubject.NotifyObservers();
         return staraAdresa;
     }
 
@@ -59,6 +64,7 @@ public class AdresaDAO
 
         _adresa.Remove(adresa);
         _storage.Save(_adresa);
+        AdresaSubject.NotifyObservers();
         return adresa;
     }
 

@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -10,6 +11,8 @@ public class KnjigaDAO
     private readonly KupovinaDAO _kupovinaDao;
 
     private readonly IzdavacDAO _izdavacDao;
+
+    public Subject KnjigaSubject { get; } = new Subject();
 
     public KnjigaDAO(KupovinaDAO kupovinaDao, IzdavacDAO izdavacDao)
     {
@@ -48,6 +51,7 @@ public class KnjigaDAO
         izdavac.Knjige.Add(knjiga);         
         _knjige.Add(knjiga);
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return knjiga;
     }
 
@@ -74,6 +78,7 @@ public class KnjigaDAO
         novi.Knjige.Add(staraKnjiga);
 
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return staraKnjiga;
     }
 
@@ -87,6 +92,7 @@ public class KnjigaDAO
         foreach (Autor a in knjiga.Autori) a.Knjige.Remove(knjiga);
         _knjige.Remove(knjiga);
         _storage.Save(_knjige);
+        KnjigaSubject.NotifyObservers();
         return knjiga;
     }
 
@@ -152,5 +158,7 @@ public class KnjigaDAO
             kup.Knjiga = k;
             if (kup.Posetilac is not null) k.PosetiociKupili.Add(kup.Posetilac);
         }
+
+        KnjigaSubject.NotifyObservers();
     }
 }

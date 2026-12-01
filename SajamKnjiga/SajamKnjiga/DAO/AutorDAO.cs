@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -8,6 +9,8 @@ public class AutorDAO
     private readonly List<Autor> _autor;
     private readonly Storage<Autor> _storage;
     private readonly AdresaDAO _adresaDao;
+
+    public Subject AutorSubject { get; } = new Subject();
 
     public AutorDAO(AdresaDAO adresaDao)
     {
@@ -32,6 +35,7 @@ public class AutorDAO
         autor.Adresa = _adresaDao.AddAdresa(autor.Adresa);   // adresa se upisuje u Adresa.txt
         _autor.Add(autor);
         _storage.Save(_autor);
+        AutorSubject.NotifyObservers();
         return autor;
     }
 
@@ -51,6 +55,7 @@ public class AutorDAO
         stariAutor.GodineIskustva = autor.GodineIskustva;
 
         _storage.Save(_autor);
+        AutorSubject.NotifyObservers();
         return stariAutor;
     }
 
@@ -61,6 +66,7 @@ public class AutorDAO
 
         _autor.Remove(autor);
         _storage.Save(_autor);
+        AutorSubject.NotifyObservers();
         return autor;
     }
 

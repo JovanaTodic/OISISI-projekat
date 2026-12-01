@@ -1,4 +1,5 @@
 ﻿using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
 using SajamKnjiga.Storage;
 
 namespace SajamKnjiga.DAO;
@@ -9,6 +10,8 @@ public class PosetilacDAO
     private readonly Storage<Posetilac> _storage;
     private readonly KupovinaDAO _kupovinaDao;
     private readonly AdresaDAO _adresaDao;
+
+    public Subject PosetilacSubject { get; } = new Subject();
 
     public PosetilacDAO(KupovinaDAO kupovinaDao, AdresaDAO adresaDao)
     {
@@ -45,6 +48,7 @@ public class PosetilacDAO
         posetilac.Adresa = _adresaDao.AddAdresa(posetilac.Adresa);   // adresa se upisuje u Adresa.txt
         _posetioci.Add(posetilac);
         _storage.Save(_posetioci); //serijalizujemo
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 
@@ -66,6 +70,7 @@ public class PosetilacDAO
         stariPosetilac.Status = posetilac.Status;
 
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return stariPosetilac;
     }
 
@@ -78,6 +83,7 @@ public class PosetilacDAO
         _kupovinaDao.RemoveKupovineByPosetilac(id);
         _posetioci.Remove(posetilac);
         _storage.Save(_posetioci);
+        PosetilacSubject.NotifyObservers();
         return posetilac;
     }
 
@@ -142,5 +148,6 @@ public class PosetilacDAO
             }
             p.AzurirajProsecnuOcenu();
         }
+        PosetilacSubject.NotifyObservers();
     }
 }

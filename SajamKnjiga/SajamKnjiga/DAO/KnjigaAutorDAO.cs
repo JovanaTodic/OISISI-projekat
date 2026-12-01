@@ -12,10 +12,12 @@ public class KnjigaAutorDAO
 {
     private readonly Storage<KnjigaAutor> _storage = new("knjige_autori.txt");
     private readonly KnjigaDAO _knjigaDao;
+    private readonly AutorDAO _autorDao;
 
     public KnjigaAutorDAO(KnjigaDAO knjigaDao, AutorDAO autorDao)
     {
         _knjigaDao = knjigaDao;
+        _autorDao = autorDao;
         Povezi(knjigaDao.GetAllKnjige(), autorDao.GetAllAutori());
     }
 
@@ -79,6 +81,8 @@ public class KnjigaAutorDAO
                 veze.Add(new KnjigaAutor(knjiga.Id, autor.Id));
 
         _storage.Save(veze);
+        _knjigaDao.KnjigaSubject.NotifyObservers();
+        _autorDao.AutorSubject.NotifyObservers();
     }
 }
 
