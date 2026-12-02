@@ -1,0 +1,7 @@
+1|Vladimir|Arsenijević|1965-05-12|060111111|vladimir@mail.com|LK-100|30|5
+2|Milorad|Pavić|1929-10-15|060222222|milorad@mail.com|LK-101|40|6
+3|Lana|Bastašić|1986-03-22|060333333|lana@mail.com|LK-102|12|7
+4|Goran|Petrović|1961-07-08|060444444|goran@mail.com|LK-103|25|8
+5|Dejan|Aleksić|1972-11-30|060555555|dejan@mail.com|LK-104|3|9
+6|Nenad|Gugl|1990-02-14|060666666|nenad@mail.com|LK-105|7|10
+7|Tara|Novaković|1995-06-01|060777777|tara@mail.com|LK-106|2|13

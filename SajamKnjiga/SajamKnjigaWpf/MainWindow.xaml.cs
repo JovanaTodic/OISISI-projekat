@@ -1,69 +1,72 @@
-﻿using System.Windows;
+﻿using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Input;
-using SajamKnjiga.DAO;
+using SajamKnjiga.Controller;
 using SajamKnjiga.Model;
+using SajamKnjiga.Observer;
+using SajamKnjigaWpf.DTO;
+using SajamKnjigaWpf.View;
 
 namespace SajamKnjigaWpf;
 
-public partial class MainWindow : Window
+public partial class MainWindow : Window, IObserver
 {
-    private AutorDAO? _autorDao;
-    private IzdavacDAO? _izdavacDao;
-    private KnjigaDAO? _knjigaDao;
-    private PosetilacDAO? _posetilacDao;
-    private KnjigaAutorDAO? _knjigaAutorDao;
-    private ListaZeljaDAO? _listaZeljaDao;
+    public ObservableCollection<PosetilacDTO> Posetioci { get; set; }
+    public ObservableCollection<AutorDTO> Autori { get; set; }
+    public ObservableCollection<KnjigaDTO> Knjige { get; set; }
+
+    public PosetilacDTO? SelectedPosetilac { get; set; }
+    public AutorDTO? SelectedAutor { get; set; }
+    public KnjigaDTO? SelectedKnjiga { get; set; }
+
+    private readonly AppControllers _controllers;
 
     public MainWindow()
     {
-
         InitializeComponent();
 
         // 3/4 širine i visine ekrana (centriranje je u XAML-u)
         Width = SystemParameters.PrimaryScreenWidth * 0.75;
         Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
-        try
-        {
-            UcitajPodatke();
-        }
-        catch (Exception e)
-        {
-            MessageBox.Show($"Greška pri učitavanju podataka: {e.Message}", "Greška",
-                MessageBoxButton.OK, MessageBoxImage.Error);
-        }
+        Posetioci = new ObservableCollection<PosetilacDTO>();
+        Autori = new ObservableCollection<AutorDTO>();
+        Knjige = new ObservableCollection<KnjigaDTO>();
+        DataContext = this;
+
+        _controllers = new AppControllers();
+        _controllers.PosetilacController.Subscribe(this);
+        _controllers.AutorController.Subscribe(this);
+        _controllers.KnjigaController.Subscribe(this);
+
+        Update();
     }
 
-    private void UcitajPodatke()
+    public void Update()
     {
-        AdresaDAO adresaDao = new AdresaDAO();
-        AutorDAO autorDao = new AutorDAO(adresaDao);
-        _autorDao = autorDao;
-        IzdavacDAO izdavacDao = new IzdavacDAO(autorDao);
-        KupovinaDAO kupovinaDao = new KupovinaDAO();
-        KnjigaDAO knjigaDao = new KnjigaDAO(kupovinaDao, izdavacDao);
-        PosetilacDAO posetilacDao = new PosetilacDAO(kupovinaDao, adresaDao);
-        knjigaDao.OsveziKupovine();
-        _knjigaAutorDao = new KnjigaAutorDAO(knjigaDao, autorDao);
-        _listaZeljaDao = new ListaZeljaDAO(posetilacDao, knjigaDao);
+        Posetioci.Clear();
+        foreach (Posetilac p in _controllers.PosetilacController.GetAllPosetioci())
+            Posetioci.Add(new PosetilacDTO(p));
 
-        dgPosetioci.ItemsSource = posetilacDao.GetAllPosetioci();
-        dgAutori.ItemsSource = autorDao.GetAllAutori();
-        dgKnjige.ItemsSource = knjigaDao.GetAllKnjige();
+        Autori.Clear();
+        foreach (Autor a in _controllers.AutorController.GetAllAutori())
+            Autori.Add(new AutorDTO(a));
 
-        _izdavacDao = izdavacDao;
-        _knjigaDao = knjigaDao;
-        _posetilacDao = posetilacDao;
+        Knjige.Clear();
+        foreach (Knjiga k in _controllers.KnjigaController.GetAllKnjige())
+            Knjige.Add(new KnjigaDTO(k));
     }
 
     // ---------- Toolbar (8.7) ----------
 
-    // 8.10: dodavanje entiteta aktivnog taba. Do sada je urađen samo #dodavanje_autora.
+    // 8.10: dodavanje entiteta aktivnog taba
     private void Add_Executed(object sender, ExecutedRoutedEventArgs e)
     {
-        if (tabControl.SelectedContent == dgAutori)
+        if (tabControl.SelectedItem == tabAutori)
         {
-            DodajAutora();
+            // #dodavanje_autora
+            AutorDialog dialog = new AutorDialog(_controllers.AutorController) { Owner = this };
+            dialog.ShowDialog();
         }
         else
         {
@@ -72,36 +75,20 @@ public partial class MainWindow : Window
         }
     }
 
-    // #dodavanje_autora
-    private void DodajAutora()
-    {
-        if (_autorDao is null) return;   // podaci nisu učitani
-
-        AutorDialog dialog = new AutorDialog() { Owner = this };  
-        if (dialog.ShowDialog() != true || dialog.NoviAutor is null) return;
-
-        try
-        {
-            Autor autor = _autorDao.AddAutor(dialog.NoviAutor);   // upisuje i u fajlove (Autor.txt, Adresa.txt)
-
-            // osvježi tabelu autora i označi novododatog
-            dgAutori.Items.Refresh();
-            dgAutori.SelectedItem = autor;
-            dgAutori.ScrollIntoView(autor);
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Greška pri dodavanju autora: {ex.Message}", "Greška",
-                MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-    }
-
-    // 8.11: izmjena označenog entiteta aktivnog taba. Do sada je urađena samo #izmena_autora.
+    // 8.11: izmjena označenog entiteta aktivnog taba
     private void Edit_Executed(object sender, ExecutedRoutedEventArgs e)
     {
-        if (tabControl.SelectedContent == dgAutori)
+        if (tabControl.SelectedItem == tabAutori)
         {
-            IzmeniAutora();
+            // #izmena_autora
+            if (SelectedAutor == null)
+            {
+                MessageBox.Show("Izaberite autora kojeg želite da izmijenite.", "Izmjena autora",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            AutorDialog dialog = new AutorDialog(_controllers.AutorController, SelectedAutor) { Owner = this };
+            dialog.ShowDialog();
         }
         else
         {
@@ -110,49 +97,14 @@ public partial class MainWindow : Window
         }
     }
 
-    // #izmena_autora
-    private void IzmeniAutora()
-    {
-        if (_autorDao is null) return;   // podaci nisu učitani
-
-        if (dgAutori.SelectedItem is not Autor izabrani)
-        {
-            MessageBox.Show("Izaberite autora kojeg želite da izmijenite.", "Izmjena autora",
-                MessageBoxButton.OK, MessageBoxImage.Information);
-            return;
-        }
-
-        AutorDialog dialog = new AutorDialog(izabrani) { Owner = this };
-        if (dialog.ShowDialog() != true || dialog.NoviAutor is null) return;
-
-        try
-        {
-            Autor? izmijenjen = _autorDao.UpdateAutor(dialog.NoviAutor);   // upisuje i u fajlove
-            if (izmijenjen is null)
-            {
-                MessageBox.Show("Autor nije pronađen.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
-
-            // osvježi tabelu autora
-            dgAutori.Items.Refresh();
-            dgAutori.SelectedItem = izmijenjen;
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Greška pri izmjeni autora: {ex.Message}", "Greška",
-                MessageBoxButton.OK, MessageBoxImage.Error);
-        }
-    }
-
-    // 8.12: brisanje označenog entiteta aktivnog taba. Urađeni su #brisanje_autora i #brisanje_knjige.
+    // 8.12: brisanje označenog entiteta aktivnog taba
     private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
     {
-        if (tabControl.SelectedContent == dgAutori)
+        if (tabControl.SelectedItem == tabAutori)
         {
             ObrisiAutora();
         }
-        else if (tabControl.SelectedContent == dgKnjige)
+        else if (tabControl.SelectedItem == tabKnjige)
         {
             ObrisiKnjigu();
         }
@@ -166,9 +118,7 @@ public partial class MainWindow : Window
     // #brisanje_autora
     private void ObrisiAutora()
     {
-        if (_autorDao is null || _izdavacDao is null || _knjigaAutorDao is null) return;   // podaci nisu učitani
-
-        if (dgAutori.SelectedItem is not Autor autor)
+        if (SelectedAutor == null)
         {
             MessageBox.Show("Izaberite autora kojeg želite da obrišete.", "Brisanje autora",
                 MessageBoxButton.OK, MessageBoxImage.Information);
@@ -176,7 +126,7 @@ public partial class MainWindow : Window
         }
 
         // referencijalna zavisnost: autor koji je jedini autor neke knjige ne može se obrisati
-        if (_autorDao.JeJedinAutorNekeKnjige(autor))
+        if (_controllers.AutorController.JeJedinAutorNekeKnjige(SelectedAutor.Id))
         {
             MessageBox.Show("Autor je jedini autor bar jedne knjige i ne može se obrisati.", "Brisanje autora",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -186,29 +136,13 @@ public partial class MainWindow : Window
         if (MessageBox.Show("Da li ste sigurni da želite da obrišete autora?", "Brisanje autora",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
-        try
-        {
-            Autor? obrisan = _autorDao.RemoveAutor(autor.Id);
-            if (obrisan is null) return;
-
-            _izdavacDao.UkloniSefa(obrisan.Id);          // ako je bio šef izdavača, izdavač ostaje bez šefa
-            _knjigaAutorDao.UkloniAutoraSvuda(obrisan);  // ukloni autora sa svih knjiga i osvježi fajl veza
-
-            dgAutori.Items.Refresh();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Greška pri brisanju autora: {ex.Message}", "Greška",
-                MessageBoxButton.OK, MessageBoxImage.Error);
-        }
+        _controllers.AutorController.Delete(SelectedAutor.Id);
     }
 
     // #brisanje_knjige
     private void ObrisiKnjigu()
     {
-        if (_knjigaDao is null || _posetilacDao is null || _listaZeljaDao is null || _knjigaAutorDao is null) return;
-
-        if (dgKnjige.SelectedItem is not Knjiga knjiga)
+        if (SelectedKnjiga == null)
         {
             MessageBox.Show("Izaberite knjigu koju želite da obrišete.", "Brisanje knjige",
                 MessageBoxButton.OK, MessageBoxImage.Information);
@@ -218,23 +152,7 @@ public partial class MainWindow : Window
         if (MessageBox.Show("Da li ste sigurni da želite da obrišete knjigu? Biće obrisane i sve njene kupovine.",
                 "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
-        try
-        {
-            Knjiga? obrisana = _knjigaDao.RemoveKnjiga(knjiga.Id);   // briše i kupovine te knjige
-            if (obrisana is null) return;
-
-            _posetilacDao.OsveziKupovine();                 // kupovine su obrisane, osvježi liste kupovina posetilaca
-            _listaZeljaDao.UkloniSveKnjige(obrisana);       // ukloni knjigu sa svih listi želja
-            _knjigaAutorDao.Sacuvaj();                      // osvježi fajl veza knjiga-autor
-
-            dgKnjige.Items.Refresh();
-            dgPosetioci.Items.Refresh();
-        }
-        catch (Exception ex)
-        {
-            MessageBox.Show($"Greška pri brisanju knjige: {ex.Message}", "Greška",
-                MessageBoxButton.OK, MessageBoxImage.Error);
-        }
+        _controllers.KnjigaController.Delete(SelectedKnjiga.Id);
     }
 
     private void Search_Executed(object sender, ExecutedRoutedEventArgs e)

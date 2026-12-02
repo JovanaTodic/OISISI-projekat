@@ -229,6 +229,11 @@ namespace SajamKnjigaWpf.DTO
                                  brojClanskeKarte, godinaClanstva, status);
         }
 
+        public string AdresaTekst
+        {
+            get { return $"{ulica} {broj}, {grad}"; }
+        }
+
         public PosetilacDTO()
         {
         }

@@ -72,12 +72,25 @@
 
         <TabControl Grid.Row="2" x:Name="tabControl" Margin="6"
                     Background="{StaticResource CentralBrush}">
-            <TabItem Header="Posetioci">
-                <DataGrid x:Name="dgPosetioci" AutoGenerateColumns="True" IsReadOnly="True"/>
+
+            <TabItem x:Name="tabPosetioci" Header="Posetioci">
+                <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                          ItemsSource="{Binding Posetioci, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedPosetilac, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}" Width="*"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaTekst}" Width="2*"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding StatusTekst}" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
             </TabItem>
-            <TabItem Header="Autori">
-                <DataGrid x:Name="dgAutori" AutoGenerateColumns="False" IsReadOnly="True"
-                          SelectionMode="Single">
+
+            <TabItem x:Name="tabAutori" Header="Autori">
+                <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                          ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
@@ -88,9 +101,11 @@
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
-            <TabItem Header="Knjige">
-                <DataGrid x:Name="dgKnjige" AutoGenerateColumns="False" IsReadOnly="True"
-                          SelectionMode="Single">
+
+            <TabItem x:Name="tabKnjige" Header="Knjige">
+                <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
+                          ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
                         <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>

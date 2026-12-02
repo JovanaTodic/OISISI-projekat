@@ -19,8 +19,9 @@ public class Storage<T> where T : ISerializable, new()
 
     public Storage(string fileName)
     {
-        // Path.Combine koristi Path.DirectorySeparatorChar; putanja ne zavisi od radnog foldera
-        string folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "DATA"));
+        // Jedan zajednički DATA folder u model projektu (SajamKnjiga/SajamKnjiga/DATA),
+        // isti za konzolnu i za WPF aplikaciju.
+        string folder = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "SajamKnjiga", "DATA"));
         Directory.CreateDirectory(folder);
         _fileName = Path.Combine(folder, fileName);
     }

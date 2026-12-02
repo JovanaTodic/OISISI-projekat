@@ -41,8 +41,8 @@ namespace SajamKnjigaWpf.DTO
             }
         }
 
-        private DateTime datumRodjenja = DateTime.Today;
-        public DateTime DatumRodjenja
+        private DateTime? datumRodjenja;
+        public DateTime? DatumRodjenja
         {
             get
             {
@@ -109,8 +109,8 @@ namespace SajamKnjigaWpf.DTO
             }
         }
 
-        private int godineIskustva;
-        public int GodineIskustva
+        private int? godineIskustva;
+        public int? GodineIskustva
         {
             get
             {
@@ -197,8 +197,27 @@ namespace SajamKnjigaWpf.DTO
         public Autor ToAutor()
         {
             Adresa adresa = new Adresa(0, ulica, broj, grad, drzava);
-            return new Autor(Id, ime, prezime, datumRodjenja, adresa, telefon, email, brojLicneKarte, godineIskustva);
+            return new Autor(Id, ime, prezime, datumRodjenja ?? DateTime.Today, adresa, telefon, email, brojLicneKarte, godineIskustva ?? 0);
         }
+
+        // Dugme "Potvrdi" je aktivno samo kad je ovo true (vezano u XAML-u dijaloga)
+        public bool IsValid
+        {
+            get
+            {
+                // '|' je razdvajač u fajlovima, pa ne smije u tekst
+                string[] tekstovi = { ime, prezime, telefon, email, brojLicneKarte, ulica, broj, grad, drzava };
+                if (tekstovi.Any(t => string.IsNullOrWhiteSpace(t) || t.Contains('|')))
+                    return false;
+
+                if (!email.Contains('@')) return false;
+                if (godineIskustva is null or < 0) return false;
+                if (datumRodjenja is null || datumRodjenja > DateTime.Today) return false;
+
+                return true;
+            }
+        }
+
 
         // kopija za dijalog: izmjene u dijalogu ne diraju red u tabeli dok se ne potvrdi
         public AutorDTO Clone()
@@ -246,6 +265,8 @@ namespace SajamKnjigaWpf.DTO
             if (PropertyChanged != null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(name));
+                // svaka promjena polja može promijeniti validnost forme
+                PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
             }
         }
     }

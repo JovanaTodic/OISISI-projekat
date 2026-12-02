@@ -1,0 +1,8 @@
+1|1|2|2025-08-12|5|Odlična knjiga
+2|1|1|2025-08-13|4|Veoma dobra
+3|2|3|2025-09-01|3|Solidan triler
+4|2|4|2025-09-10|5|Preporuka za sve
+5|3|2|2025-10-02|4|Zanimljiva struktura
+6|4|6|2025-10-15|2|Nije mi se dopala
+7|5|9|2025-11-05|5|Remek-djelo
+8|6|7|2025-11-20|4|Lako se čita

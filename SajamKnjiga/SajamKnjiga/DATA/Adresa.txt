@@ -1,0 +1,13 @@
+1|Gogoljeva|5|Novi Sad|Srbija
+2|Braće Ribnikar|12|Novi Sad|Srbija
+3|Crvenog krsta|19|Kragujevac|Srbija
+4|Radnička|3|Novi Sad|Srbija
+5|Bulevar oslobođenja|10|Novi Sad|Srbija
+6|Knez Mihailova|8|Beograd|Srbija
+7|Zmaj Jovina|4|Novi Sad|Srbija
+8|Vojvode Stepe|21|Beograd|Srbija
+9|Dunavska|7|Novi Sad|Srbija
+10|Kralja Petra|15|Niš|Srbija
+11|Futoška|30|Novi Sad|Srbija
+12|Cara Dušana|2|Kragujevac|Srbija
+13|Maksima Gorkog|11|Novi Sad|Srbija

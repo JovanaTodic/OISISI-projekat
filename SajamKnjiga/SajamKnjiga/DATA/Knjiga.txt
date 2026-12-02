@@ -1,0 +1,10 @@
+1|978-86|U potpalublju|Drama|2016|999|300|1
+2|978-89|Hazarski rečnik|Roman|1984|1390|350|2
+3|978-88|Predator|Triler|2017|850|280|1
+4|978-44|Uhvati zeca|Psihološki|2020|899|260|1
+5|978-87|Anđela|Porodični|2013|790|240|1
+6|978-52|Ka granici|Drama|2015|950|310|3
+7|978-45|Let|Roman|2018|1100|330|3
+8|978-24|Đulići i Đulići uveoci|Poezija|1993|650|120|3
+9|978-11|Roman o Londonu|Roman|1971|1200|420|2
+10|978-23|Unutrašnja strana vetra|Roman|1991|1250|400|2
