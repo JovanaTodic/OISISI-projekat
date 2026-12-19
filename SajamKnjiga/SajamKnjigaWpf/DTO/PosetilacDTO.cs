@@ -41,8 +41,8 @@ namespace SajamKnjigaWpf.DTO
             }
         }
 
-        private DateTime datumRodjenja = DateTime.Today;
-        public DateTime DatumRodjenja
+        private DateTime? datumRodjenja;
+        public DateTime? DatumRodjenja
         {
             get
             {
@@ -225,8 +225,38 @@ namespace SajamKnjigaWpf.DTO
         public Posetilac ToPosetilac()
         {
             Adresa adresa = new Adresa(0, ulica, broj, grad, drzava);
-            return new Posetilac(Id, ime, prezime, datumRodjenja, adresa, telefon, email,
-                                 brojClanskeKarte, godinaClanstva, status);
+            int godina = godinaClanstva;
+            if (godina == 0)
+            {
+                string[] delovi = brojClanskeKarte.Split('-');
+                godina = delovi.Length == 3 && int.TryParse(delovi[2], out int g) ? g : DateTime.Today.Year;
+            }
+            return new Posetilac(Id, ime, prezime, datumRodjenja ?? DateTime.Today, adresa, telefon, email,
+                                 brojClanskeKarte, godina, status);
+        }
+
+        // Dugme "Potvrdi" je aktivno samo kad je ovo true
+        public bool IsValid
+        {
+            get
+            {
+                string[] tekstovi = { ime, prezime, telefon, email, brojClanskeKarte, ulica, broj, grad, drzava };
+                if (tekstovi.Any(t => string.IsNullOrWhiteSpace(t) || t.Contains('|'))) return false;
+                if (!System.Text.RegularExpressions.Regex.IsMatch(brojClanskeKarte.Trim(), @"^CK-\d+-\d{4}$")) return false;
+                if (!email.Contains('@')) return false;
+                if (datumRodjenja is null || datumRodjenja > DateTime.Today) return false;
+                return true;
+            }
+        }
+
+        public PosetilacDTO Clone()
+        {
+            PosetilacDTO k = new PosetilacDTO();
+            k.Id = Id; k.ime = ime; k.prezime = prezime; k.datumRodjenja = datumRodjenja;
+            k.telefon = telefon; k.email = email; k.brojClanskeKarte = brojClanskeKarte;
+            k.godinaClanstva = godinaClanstva; k.status = status; k.ulica = ulica;
+            k.broj = broj; k.grad = grad; k.drzava = drzava;
+            return k;
         }
 
         public string AdresaTekst
@@ -263,6 +293,7 @@ namespace SajamKnjigaWpf.DTO
             if (PropertyChanged != null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(name));
+                PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
             }
         }
     }
