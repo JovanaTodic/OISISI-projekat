@@ -4,3 +4,4 @@
 4|Kristina|Krunić|1999-01-15|062555666|kristina@gmail.com|CK-4-2023|2023|R|4
 5|Jovan|Jovanović|1998-09-09|061777888|jovan@gmail.com|CK-5-2024|2024|R|11
 6|Mina|Milić|2003-04-18|061999000|mina@gmail.com|CK-6-2024|2024|V|12
+7|asdfda|asdaf|2026-12-12|12333|sadf@SADASDSAD|CK-1236-2024|2024|R|14

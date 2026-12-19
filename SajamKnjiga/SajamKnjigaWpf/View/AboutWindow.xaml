@@ -1,0 +1,14 @@
+<Window x:Class="SajamKnjigaWpf.View.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About - Sajam knjiga"
+        Width="440" Height="300"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    <StackPanel Margin="16">
+        <TextBlock Text="Sajam knjiga v1.0" FontSize="18" FontWeight="Bold" Margin="0,0,0,6"/>
+        <TextBlock Text="Informacioni sistem uprave sajma knjiga (OISISI 2025/2026)." TextWrapping="Wrap" Margin="0,0,0,12"/>
+        <TextBlock Text="Autori:" FontWeight="Bold" Margin="0,0,0,4"/>
+        <TextBox x:Name="txtBiografije" IsReadOnly="True" Height="150" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+    </StackPanel>
+</Window>

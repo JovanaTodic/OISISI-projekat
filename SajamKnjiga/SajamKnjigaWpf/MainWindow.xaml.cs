@@ -1,6 +1,8 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 using SajamKnjiga.Controller;
 using SajamKnjiga.Model;
 using SajamKnjiga.Observer;
@@ -20,12 +22,12 @@ public partial class MainWindow : Window, IObserver
     public KnjigaDTO? SelectedKnjiga { get; set; }
 
     private readonly AppControllers _controllers;
+    private readonly DispatcherTimer _clockTimer;
 
     public MainWindow()
     {
         InitializeComponent();
 
-        // 3/4 širine i visine ekrana (centriranje je u XAML-u)
         Width = SystemParameters.PrimaryScreenWidth * 0.75;
         Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
@@ -39,7 +41,38 @@ public partial class MainWindow : Window, IObserver
         _controllers.AutorController.Subscribe(this);
         _controllers.KnjigaController.Subscribe(this);
 
+        // 8.8 #status_bar: sat u realnom vremenu
+        UpdateClock();
+        _clockTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _clockTimer.Tick += (_, _) => UpdateClock();
+        _clockTimer.Start();
+
         Update();
+        UpdateStatusBar();
+    }
+
+    private void UpdateClock()
+    {
+        txtStatusClock.Text = DateTime.Now.ToString("HH:mm dd.MM.yyyy.");
+    }
+
+    private void UpdateStatusBar()
+    {
+        if (txtStatusApp == null || tabControl == null) return;
+        string tabNaziv = tabControl.SelectedItem switch
+        {
+            TabItem t when t == tabPosetioci => "Posetioci",
+            TabItem t when t == tabAutori => "Autori",
+            TabItem t when t == tabKnjige => "Knjige",
+            _ => ""
+        };
+        txtStatusApp.Text = $"Sajam knjiga - {tabNaziv}";
+    }
+
+    private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (e.Source is TabControl)
+            UpdateStatusBar();
     }
 
     public void Update()
@@ -57,47 +90,105 @@ public partial class MainWindow : Window, IObserver
             Knjige.Add(new KnjigaDTO(k));
     }
 
-    // ---------- Toolbar (8.7) ----------
+    // ---------- Menu Bar (8.6) ----------
+    private void Save_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        MessageBox.Show("Stanje aplikacije je sačuvano.", "Sačuvaj", MessageBoxButton.OK, MessageBoxImage.Information);
+    }
 
-    // 8.10: dodavanje entiteta aktivnog taba
+    private void Close_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        Close();
+    }
+
+    private void OpenPosetioci_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        tabControl.SelectedItem = tabPosetioci;
+    }
+
+    private void OpenAutori_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        tabControl.SelectedItem = tabAutori;
+    }
+
+    private void OpenKnjige_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        tabControl.SelectedItem = tabKnjige;
+    }
+
+    private void OpenIzdavaci_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        IzdavaciWindow win = new IzdavaciWindow(_controllers) { Owner = this };
+        win.ShowDialog();
+    }
+
+    private void About_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        AboutWindow win = new AboutWindow(_controllers.AutorController) { Owner = this };
+        win.ShowDialog();
+    }
+
+    // ---------- Toolbar (8.7) ----------
     private void Add_Executed(object sender, ExecutedRoutedEventArgs e)
     {
         if (tabControl.SelectedItem == tabAutori)
         {
-            // #dodavanje_autora
             AutorDialog dialog = new AutorDialog(_controllers.AutorController) { Owner = this };
             dialog.ShowDialog();
         }
-        else
+        else if (tabControl.SelectedItem == tabPosetioci)
         {
-            // TODO 8.10: #dodavanje_posetioca i #dodavanje_knjige
-            MessageBox.Show("Dodavanje za ovaj tab još nije implementirano (8.10)");
+            // #dodavanje_posetioca
+            PosetilacDialog dialog = new PosetilacDialog(_controllers) { Owner = this };
+            dialog.ShowDialog();
+        }
+        else if (tabControl.SelectedItem == tabKnjige)
+        {
+            // #dodavanje_knjige
+            KnjigaDialog dialog = new KnjigaDialog(_controllers) { Owner = this };
+            dialog.ShowDialog();
         }
     }
 
-    // 8.11: izmjena označenog entiteta aktivnog taba
     private void Edit_Executed(object sender, ExecutedRoutedEventArgs e)
     {
         if (tabControl.SelectedItem == tabAutori)
         {
-            // #izmena_autora
             if (SelectedAutor == null)
             {
-                MessageBox.Show("Izaberite autora kojeg želite da izmijenite.", "Izmjena autora",
+                MessageBox.Show("Izaberite autora kojeg želite da izmenite.", "Izmena autora",
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
             AutorDialog dialog = new AutorDialog(_controllers.AutorController, SelectedAutor) { Owner = this };
             dialog.ShowDialog();
         }
-        else
+        else if (tabControl.SelectedItem == tabPosetioci)
         {
-            // TODO 8.11: #izmena_posetioca i #izmena_knjige
-            MessageBox.Show("Izmjena za ovaj tab još nije implementirana (8.11)");
+            // #izmena_posetioca
+            if (SelectedPosetilac == null)
+            {
+                MessageBox.Show("Izaberite posetioca kojeg želite da izmenite.", "Izmena posetioca",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            PosetilacDialog dialog = new PosetilacDialog(_controllers, SelectedPosetilac) { Owner = this };
+            dialog.ShowDialog();
+        }
+        else if (tabControl.SelectedItem == tabKnjige)
+        {
+            // #izmena_knjige
+            if (SelectedKnjiga == null)
+            {
+                MessageBox.Show("Izaberite knjigu koju želite da izmenite.", "Izmena knjige",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            KnjigaDialog dialog = new KnjigaDialog(_controllers, SelectedKnjiga) { Owner = this };
+            dialog.ShowDialog();
         }
     }
 
-    // 8.12: brisanje označenog entiteta aktivnog taba
     private void Delete_Executed(object sender, ExecutedRoutedEventArgs e)
     {
         if (tabControl.SelectedItem == tabAutori)
@@ -108,14 +199,28 @@ public partial class MainWindow : Window, IObserver
         {
             ObrisiKnjigu();
         }
-        else
+        else if (tabControl.SelectedItem == tabPosetioci)
         {
-            // TODO 8.12: #brisanje_posetioca
-            MessageBox.Show("Brisanje posetioca još nije implementirano (8.12)");
+            ObrisiPosetioca();
         }
     }
 
-    // #brisanje_autora
+    // #brisanje_posetioca
+    private void ObrisiPosetioca()
+    {
+        if (SelectedPosetilac == null)
+        {
+            MessageBox.Show("Izaberite posetioca kojeg želite da obrišete.", "Brisanje posetioca",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+
+        if (MessageBox.Show("Da li ste sigurni da želite da obrišete posetioca?", "Brisanje posetioca",
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+
+        _controllers.PosetilacController.Delete(SelectedPosetilac.Id);
+    }
+
     private void ObrisiAutora()
     {
         if (SelectedAutor == null)
@@ -125,7 +230,6 @@ public partial class MainWindow : Window, IObserver
             return;
         }
 
-        // referencijalna zavisnost: autor koji je jedini autor neke knjige ne može se obrisati
         if (_controllers.AutorController.JeJedinAutorNekeKnjige(SelectedAutor.Id))
         {
             MessageBox.Show("Autor je jedini autor bar jedne knjige i ne može se obrisati.", "Brisanje autora",
@@ -139,7 +243,6 @@ public partial class MainWindow : Window, IObserver
         _controllers.AutorController.Delete(SelectedAutor.Id);
     }
 
-    // #brisanje_knjige
     private void ObrisiKnjigu()
     {
         if (SelectedKnjiga == null)
@@ -155,11 +258,60 @@ public partial class MainWindow : Window, IObserver
         _controllers.KnjigaController.Delete(SelectedKnjiga.Id);
     }
 
+    // #pretraga_posetilaca (8.19)
     private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
     {
-        // TODO 8.19: pretraga tabele aktivnog taba po tekstu iz polja txtSearch
-        MessageBox.Show($"Pretraga (8.19): {txtSearch.Text}");
+        string query = txtSearch.Text.Trim();
+        if (tabControl.SelectedItem == tabPosetioci)
+        {
+            Posetioci.Clear();
+            var svi = _controllers.PosetilacController.GetAllPosetioci();
+            if (string.IsNullOrEmpty(query))
+            {
+                foreach (var p in svi) Posetioci.Add(new PosetilacDTO(p));
+                return;
+            }
+            string[] delovi = query.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+            IEnumerable<Posetilac> filtrirani = delovi.Length switch
+            {
+                1 => svi.Where(p => p.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase)),
+                2 => svi.Where(p => p.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase) &&
+                                    p.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase)),
+                >= 3 => svi.Where(p => p.BrojClanskeKarte.Contains(delovi[0], StringComparison.OrdinalIgnoreCase) &&
+                                       p.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase) &&
+                                       p.Prezime.Contains(delovi[2], StringComparison.OrdinalIgnoreCase)),
+                _ => svi
+            };
+            foreach (var p in filtrirani) Posetioci.Add(new PosetilacDTO(p));
+        }
+        else if (tabControl.SelectedItem == tabAutori)
+        {
+            Autori.Clear();
+            var svi = _controllers.AutorController.GetAllAutori();
+            if (string.IsNullOrEmpty(query))
+            {
+                foreach (var a in svi) Autori.Add(new AutorDTO(a));
+                return;
+            }
+            string[] delovi = query.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+            IEnumerable<Autor> filtrirani = delovi.Length switch
+            {
+                1 => svi.Where(a => a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase)),
+                >= 2 => svi.Where(a => a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase) &&
+                                       a.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase)),
+                _ => svi
+            };
+            foreach (var a in filtrirani) Autori.Add(new AutorDTO(a));
+        }
+        else if (tabControl.SelectedItem == tabKnjige)
+        {
+            Knjige.Clear();
+            var sve = _controllers.KnjigaController.GetAllKnjige();
+            var filtrirane = string.IsNullOrEmpty(query)
+                ? sve
+                : sve.Where(k => k.Naziv.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                                 k.Isbn.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
+            foreach (var k in filtrirane) Knjige.Add(new KnjigaDTO(k));
+        }
     }
-
-
 }

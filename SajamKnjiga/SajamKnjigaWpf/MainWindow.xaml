@@ -1,4 +1,4 @@
-﻿<Window x:Class="SajamKnjigaWpf.MainWindow"
+<Window x:Class="SajamKnjigaWpf.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -10,7 +10,6 @@
         Background="#F2F8FC">
 
     <Window.Resources>
-
         <SolidColorBrush x:Key="MenuBrush" Color="#A9CCE3"/>
         <SolidColorBrush x:Key="ToolbarBrush" Color="#C5DDEE"/>
         <SolidColorBrush x:Key="CentralBrush" Color="#E3EFF8"/>
@@ -22,24 +21,74 @@
         <CommandBinding Command="{x:Static local:AppCommands.Edit}" Executed="Edit_Executed"/>
         <CommandBinding Command="{x:Static local:AppCommands.Delete}" Executed="Delete_Executed"/>
         <CommandBinding Command="{x:Static local:AppCommands.Search}" Executed="Search_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.Save}" Executed="Save_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.Close}" Executed="Close_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.OpenPosetioci}" Executed="OpenPosetioci_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.OpenAutori}" Executed="OpenAutori_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.OpenKnjige}" Executed="OpenKnjige_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.OpenIzdavaci}" Executed="OpenIzdavaci_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.About}" Executed="About_Executed"/>
     </Window.CommandBindings>
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>   <!-- Menu Bar (8.6) -->
-            <RowDefinition Height="Auto"/>   <!-- Toolbar (8.7) -->
-            <RowDefinition Height="*"/>      <!-- Tabovi -->
-            <RowDefinition Height="Auto"/>   <!-- Status Bar (8.8) -->
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        
 
+        <!-- Menu Bar (8.6, #menu_bar) -->
         <Menu Grid.Row="0" x:Name="menuBar" Background="{StaticResource MenuBrush}" Padding="2">
-            <MenuItem Header="_File"/>
-            <MenuItem Header="_Edit"/>
-            <MenuItem Header="_Help"/>
+            <MenuItem Header="_File">
+                <MenuItem Header="_New" Command="{x:Static local:AppCommands.Add}" InputGestureText="Ctrl+N">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Save" Command="{x:Static local:AppCommands.Save}" InputGestureText="Ctrl+S">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Open">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;"/>
+                    </MenuItem.Icon>
+                    <MenuItem Header="Posetioci" Command="{x:Static local:AppCommands.OpenPosetioci}" InputGestureText="Ctrl+1"/>
+                    <MenuItem Header="Autori" Command="{x:Static local:AppCommands.OpenAutori}" InputGestureText="Ctrl+2"/>
+                    <MenuItem Header="Knjige" Command="{x:Static local:AppCommands.OpenKnjige}" InputGestureText="Ctrl+3"/>
+                    <MenuItem Header="Izdavači" Command="{x:Static local:AppCommands.OpenIzdavaci}" InputGestureText="Ctrl+4"/>
+                </MenuItem>
+                <Separator/>
+                <MenuItem Header="_Close" Command="{x:Static local:AppCommands.Close}" InputGestureText="Ctrl+C">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Edit" Command="{x:Static local:AppCommands.Edit}" InputGestureText="Ctrl+E">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="_Delete" Command="{x:Static local:AppCommands.Delete}" InputGestureText="Del">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="_Help">
+                <MenuItem Header="_About" Command="{x:Static local:AppCommands.About}" InputGestureText="F1">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
         </Menu>
 
-        <!-- Toolbar (8.7): 3 dugmeta lijevo, polje za pretragu + dugme pretrage desno -->
+        <!-- Toolbar (8.7) -->
         <Grid Grid.Row="1" Background="{StaticResource ToolbarBrush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -51,7 +100,7 @@
                     <Button Command="{x:Static local:AppCommands.Add}" ToolTip="Dodaj (Ctrl+N)">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="16"/>
                     </Button>
-                    <Button Command="{x:Static local:AppCommands.Edit}" ToolTip="Izmijeni (Ctrl+E)">
+                    <Button Command="{x:Static local:AppCommands.Edit}" ToolTip="Izmeni (Ctrl+E)">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="16"/>
                     </Button>
                     <Button Command="{x:Static local:AppCommands.Delete}" ToolTip="Obriši (Del)">
@@ -62,16 +111,18 @@
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0">
                 <TextBox x:Name="txtSearch" Width="170" VerticalContentAlignment="Center"
-                 ToolTip="Pretraga"/>
+                         ToolTip="Pretraga"/>
                 <Button Command="{x:Static local:AppCommands.Search}" ToolTip="Pretraži (Ctrl+F)"
-                Margin="2,0,0,0" Padding="6,2">
+                        Margin="2,0,0,0" Padding="6,2">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;"/>
                 </Button>
             </StackPanel>
         </Grid>
 
+        <!-- Central panel -->
         <TabControl Grid.Row="2" x:Name="tabControl" Margin="6"
-                    Background="{StaticResource CentralBrush}">
+                    Background="{StaticResource CentralBrush}"
+                    SelectionChanged="TabControl_SelectionChanged">
 
             <TabItem x:Name="tabPosetioci" Header="Posetioci">
                 <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
@@ -117,7 +168,15 @@
             </TabItem>
         </TabControl>
 
+        <!-- Status Bar (8.8, #status_bar) -->
         <StatusBar Grid.Row="3" x:Name="statusBar" MinHeight="26"
-                   Background="{StaticResource StatusBrush}" Foreground="White"/>
+                   Background="{StaticResource StatusBrush}" Foreground="White">
+            <StatusBarItem>
+                <TextBlock x:Name="txtStatusApp" Text="Sajam knjiga - Posetioci"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="txtStatusClock"/>
+            </StatusBarItem>
+        </StatusBar>
     </Grid>
 </Window>
