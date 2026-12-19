@@ -1,0 +1,57 @@
+<Window x:Class="SajamKnjigaWpf.View.KnjigaDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Knjiga"
+        Width="420" SizeToContent="Height"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+            <RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/><RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="ISBN *" Margin="0,6,10,6"/>
+        <TextBox Grid.Row="0" Grid.Column="1" Margin="0,4" Padding="3" Text="{Binding Knjiga.Isbn, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="1" Text="Naziv *" Margin="0,6,10,6"/>
+        <TextBox Grid.Row="1" Grid.Column="1" Margin="0,4" Padding="3" Text="{Binding Knjiga.Naziv, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="2" Text="Žanr *" Margin="0,6,10,6"/>
+        <TextBox Grid.Row="2" Grid.Column="1" Margin="0,4" Padding="3" Text="{Binding Knjiga.Zanr, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <TextBlock Grid.Row="3" Text="Godina izdanja *" Margin="0,6,10,6"/>
+        <TextBox Grid.Row="3" Grid.Column="1" Margin="0,4" Padding="3" Text="{Binding Knjiga.GodinaIzdanja, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/>
+
+        <TextBlock Grid.Row="4" Text="Cena *" Margin="0,6,10,6"/>
+        <TextBox Grid.Row="4" Grid.Column="1" Margin="0,4" Padding="3" Text="{Binding Knjiga.Cena, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/>
+
+        <TextBlock Grid.Row="5" Text="Broj strana *" Margin="0,6,10,6"/>
+        <TextBox Grid.Row="5" Grid.Column="1" Margin="0,4" Padding="3" Text="{Binding Knjiga.BrojStrana, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/>
+
+        <TextBlock Grid.Row="6" Text="Izdavač *" Margin="0,6,10,6"/>
+        <ComboBox Grid.Row="6" Grid.Column="1" Margin="0,4" x:Name="cbIzdavac" DisplayMemberPath="Naziv" SelectedValuePath="Id" SelectionChanged="Izdavac_Changed"/>
+
+        <TextBlock Grid.Row="7" Text="Autor *" Margin="0,6,10,6"/>
+        <Grid Grid.Row="7" Grid.Column="1" Margin="0,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="txtAutor" IsReadOnly="True" Padding="3"/>
+            <Button x:Name="btnPlus" Grid.Column="1" Content="+" Width="26" Margin="4,0,0,0" Click="DodajAutora_Click"/>
+            <Button x:Name="btnMinus" Grid.Column="2" Content="–" Width="26" Margin="4,0,0,0" Click="UkloniAutora_Click"/>
+        </Grid>
+
+        <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="Odustani" Width="90" Padding="4" IsCancel="True" Margin="0,0,8,0"/>
+            <Button x:Name="btnPotvrdi" Content="Potvrdi" Width="90" Padding="4" IsDefault="True" Click="Potvrdi_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

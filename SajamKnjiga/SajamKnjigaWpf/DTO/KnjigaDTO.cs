@@ -130,6 +130,26 @@ namespace SajamKnjigaWpf.DTO
         public string IzdavacNaziv { get; private set; } = "";
         public string AutoriTekst { get; private set; } = "";
 
+        public bool IsValid
+        {
+            get
+            {
+                string[] tekstovi = { isbn, naziv, zanr };
+                if (tekstovi.Any(t => string.IsNullOrWhiteSpace(t) || t.Contains('|'))) return false;
+                if (godinaIzdanja < 1 || godinaIzdanja > DateTime.Today.Year) return false;
+                if (cena <= 0 || brojStrana <= 0) return false;
+                return izdavacId > 0;
+            }
+        }
+
+        public KnjigaDTO Clone()
+        {
+            KnjigaDTO k = new KnjigaDTO();
+            k.Id = Id; k.isbn = isbn; k.naziv = naziv; k.zanr = zanr; k.godinaIzdanja = godinaIzdanja;
+            k.cena = cena; k.brojStrana = brojStrana; k.izdavacId = izdavacId;
+            return k;
+        }
+
         public Knjiga ToKnjiga()
         {
             return new Knjiga(Id, isbn, naziv, zanr, godinaIzdanja, cena, brojStrana) { IzdavacId = izdavacId };
@@ -160,6 +180,7 @@ namespace SajamKnjigaWpf.DTO
             if (PropertyChanged != null)
             {
                 PropertyChanged(this, new PropertyChangedEventArgs(name));
+                PropertyChanged(this, new PropertyChangedEventArgs("IsValid"));
             }
         }
     }
