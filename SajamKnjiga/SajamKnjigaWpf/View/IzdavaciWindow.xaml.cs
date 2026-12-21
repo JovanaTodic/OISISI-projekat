@@ -6,7 +6,6 @@ using SajamKnjigaWpf.DTO;
 
 namespace SajamKnjigaWpf.View;
 
-// #postavljanje_sefa_izdavaca
 public partial class IzdavaciWindow : Window
 {
     private readonly AppControllers _controllers;
@@ -18,35 +17,76 @@ public partial class IzdavaciWindow : Window
         OsveziIzdavace();
     }
 
-    private void OsveziIzdavace()
+    private Izdavac? IzabraniIzdavac()
     {
-        object? izabran = dgIzdavaci.SelectedValue;
-        dgIzdavaci.ItemsSource = _controllers.IzdavacController.GetAllIzdavaci()
-            .Select(i => new IzdavacDTO(i)).ToList();
-        if (izabran != null) dgIzdavaci.SelectedValue = izabran;
+        if (dgIzdavaci.SelectedItem is not IzdavacDTO dto) return null;
+        return _controllers.IzdavacController.GetAllIzdavaci().Find(i => i.Id == dto.Id);
     }
 
-    private void Izdavac_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    private void OsveziIzdavace(int izabraniId = 0)
     {
-        if (dgIzdavaci.SelectedValue is not int id) { dgAutori.ItemsSource = null; return; }
-        Izdavac? izdavac = _controllers.IzdavacController.GetAllIzdavaci().Find(i => i.Id == id);
-        dgAutori.ItemsSource = izdavac?.Autori
-            .Select(a => new { a.Id, a.Ime, a.Prezime, a.GodineIskustva }).ToList();
+        List<IzdavacDTO> lista = _controllers.IzdavacController.GetAllIzdavaci()
+            .Select(i => new IzdavacDTO(i))
+            .ToList();
+        dgIzdavaci.ItemsSource = lista;
+        dgIzdavaci.SelectedItem = lista.Find(i => i.Id == izabraniId);
     }
 
+    private void Izdavaci_SelectionChanged(object sender, SelectionChangedEventArgs e)
+    {
+        txtPretraga.Clear();
+        dgKnjige.ItemsSource = IzabraniIzdavac()?.Knjige.ToList();
+        PrikaziAutore();
+    }
+
+    // #izdavac_autori: svi autori knjiga izabranog izdavaca, svaki jednom
+    private void PrikaziAutore()
+    {
+        IEnumerable<Autor> autori = IzabraniIzdavac()?.Autori ?? Enumerable.Empty<Autor>();
+
+        // jedna rec: prezime; dve reci: prezime, ime
+        string[] delovi = txtPretraga.Text.Split(',',
+            StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        if (delovi.Length > 0)
+            autori = autori.Where(a => a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase));
+        if (delovi.Length > 1)
+            autori = autori.Where(a => a.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase));
+
+        dgAutori.ItemsSource = autori.Select(a => new
+        {
+            a.Id,
+            a.Ime,
+            a.Prezime,
+            a.DatumRodjenja,
+            Adresa = a.Adresa is null ? "" : $"{a.Adresa.Ulica} {a.Adresa.Broj}, {a.Adresa.Grad}, {a.Adresa.Drzava}",
+            a.Telefon,
+            a.Email,
+            a.GodineIskustva
+        }).ToList();
+    }
+
+    private void Pretrazi_Click(object sender, RoutedEventArgs e) => PrikaziAutore();
+
+    // #postavljanje_sefa_izdavaca
     private void PostaviSefa_Click(object sender, RoutedEventArgs e)
     {
-        if (dgIzdavaci.SelectedValue is not int izdavacId || dgAutori.SelectedValue is not int autorId)
+        Izdavac? izdavac = IzabraniIzdavac();
+        dynamic? autor = dgAutori.SelectedItem;
+        if (izdavac is null || autor is null)
         {
-            MessageBox.Show(this, "Izaberite izdavača i autora.", "Postavljanje šefa");
+            MessageBox.Show(this, "Izaberite izdavača i autora.", "Šef izdavača",
+                MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
-        if (!_controllers.IzdavacController.PostaviSefa(izdavacId, autorId))
+
+        int autorId = autor.Id;
+        if (!_controllers.IzdavacController.PostaviSefa(izdavac.Id, autorId))
         {
-            MessageBox.Show(this, "Šef izdavača mora imati najmanje 5 godina iskustva.", "Greška",
-                MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, $"Šef mora imati najmanje {Izdavac.MinGodinaIskustvaSefa} godina iskustva.",
+                "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
-        OsveziIzdavace();
+
+        OsveziIzdavace(izdavac.Id);
     }
 }
