@@ -1,9 +1,10 @@
 ﻿using System.ComponentModel;
 using SajamKnjiga.Model;
+using System.Text.RegularExpressions;
 
 namespace SajamKnjigaWpf.DTO
 {
-    public class AutorDTO : INotifyPropertyChanged
+    public class AutorDTO : INotifyPropertyChanged, IDataErrorInfo
     {
         public int Id { get; set; }
 
@@ -109,13 +110,10 @@ namespace SajamKnjigaWpf.DTO
             }
         }
 
-        private int? godineIskustva;
-        public int? GodineIskustva
+        private string godineIskustva = "";
+        public string GodineIskustva
         {
-            get
-            {
-                return godineIskustva;
-            }
+            get { return godineIskustva; }
             set
             {
                 if (value != godineIskustva)
@@ -197,26 +195,62 @@ namespace SajamKnjigaWpf.DTO
         public Autor ToAutor()
         {
             Adresa adresa = new Adresa(0, ulica, broj, grad, drzava);
-            return new Autor(Id, ime, prezime, datumRodjenja ?? DateTime.Today, adresa, telefon, email, brojLicneKarte, godineIskustva ?? 0);
+            return new Autor(Id, ime, prezime, datumRodjenja ?? DateTime.Today, adresa, telefon, email, brojLicneKarte, int.Parse(godineIskustva));
         }
 
         // Dugme "Potvrdi" je aktivno samo kad je ovo true (vezano u XAML-u dijaloga)
-        public bool IsValid
+        // Validacija po uzoru na ValidationExample sa vježbi (VehicleDTO)
+        private static readonly Regex ImeRegex = new Regex(@"^\p{L}+([ '-]\p{L}+)*$");
+        private static readonly Regex TelefonRegex = new Regex(@"^\+?[0-9 /-]{6,20}$");
+        private static readonly Regex EmailRegex = new Regex(@"^[^@\s|]+@[^@\s|]+\.[^@\s|]+$");
+        private static readonly Regex LicnaKartaRegex = new Regex(@"^[\p{L}0-9-]{5,15}$");
+        private static readonly Regex BrojRegex = new Regex(@"^(\d+\p{L}?(/\d+\p{L}?)?|bb)$", RegexOptions.IgnoreCase);
+
+        public string Error => null!;
+
+        public string this[string columnName]
         {
             get
             {
-                // '|' je razdvajač u fajlovima, pa ne smije u tekst
-                string[] tekstovi = { ime, prezime, telefon, email, brojLicneKarte, ulica, broj, grad, drzava };
-                if (tekstovi.Any(t => string.IsNullOrWhiteSpace(t) || t.Contains('|')))
-                    return false;
-
-                if (!email.Contains('@')) return false;
-                if (godineIskustva is null or < 0) return false;
-                if (datumRodjenja is null || datumRodjenja > DateTime.Today) return false;
-
-                return true;
+                string? greska = columnName switch
+                {
+                    "Ime" => Provjeri(ime, ImeRegex, "Dozvoljena su samo slova"),
+                    "Prezime" => Provjeri(prezime, ImeRegex, "Dozvoljena su samo slova"),
+                    "Telefon" => Provjeri(telefon, TelefonRegex, "Primjer: 060/123-456"),
+                    "Email" => Provjeri(email, EmailRegex, "Primjer: ime@mail.com"),
+                    "BrojLicneKarte" => Provjeri(brojLicneKarte, LicnaKartaRegex, "5-15 slova, cifara ili crtica"),
+                    "Ulica" => Obavezno(ulica),
+                    "Broj" => Provjeri(broj, BrojRegex, "Primjer: 12, 12a, 5/3, bb"),
+                    "Grad" => Obavezno(grad),
+                    "Drzava" => Obavezno(drzava),
+                    "DatumRodjenja" => datumRodjenja is null ? "Obavezno polje"
+                        : datumRodjenja > DateTime.Today ? "Datum ne može biti u budućnosti" : null,
+                    "GodineIskustva" => string.IsNullOrWhiteSpace(godineIskustva) ? "Obavezno polje"
+                        : !int.TryParse(godineIskustva, out int g) || g < 0 || g > 100 ? "Unesite cijeli broj od 0 do 100" : null,
+                    _ => null
+                };
+                return greska!;
             }
         }
+
+        private static string? Obavezno(string vrijednost)
+        {
+            if (string.IsNullOrWhiteSpace(vrijednost)) return "Obavezno polje";
+            return vrijednost.Contains('|') ? "Znak | nije dozvoljen" : null;
+        }
+
+        private static string? Provjeri(string vrijednost, Regex format, string poruka)
+        {
+            return Obavezno(vrijednost) ?? (format.IsMatch(vrijednost.Trim()) ? null : poruka);
+        }
+
+        private static readonly string[] ValidiranaPolja =
+        {
+    "Ime", "Prezime", "DatumRodjenja", "Telefon", "Email", "BrojLicneKarte",
+    "GodineIskustva", "Ulica", "Broj", "Grad", "Drzava"
+};
+
+        public bool IsValid => ValidiranaPolja.All(polje => this[polje] == null);
 
 
         // kopija za dijalog: izmjene u dijalogu ne diraju red u tabeli dok se ne potvrdi
@@ -253,7 +287,7 @@ namespace SajamKnjigaWpf.DTO
             telefon = autor.Telefon;
             email = autor.Email;
             brojLicneKarte = autor.BrojLicneKarte;
-            godineIskustva = autor.GodineIskustva;
+            godineIskustva = autor.GodineIskustva.ToString();
             ulica = autor.Adresa.Ulica;
             broj = autor.Adresa.Broj;
             grad = autor.Adresa.Grad;

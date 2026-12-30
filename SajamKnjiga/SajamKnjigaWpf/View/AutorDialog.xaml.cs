@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Input;
 using SajamKnjiga.Controller;
 using SajamKnjigaWpf.DTO;
 
@@ -27,11 +26,6 @@ public partial class AutorDialog : Window
         Title = _izmena ? "Izmena autora" : "Dodavanje autora";
     }
 
-    // u polje za godine iskustva dozvoljene su samo cifre
-    private void Cifre_PreviewTextInput(object sender, TextCompositionEventArgs e)
-    {
-        e.Handled = !e.Text.All(char.IsDigit);
-    }
 
     private void Potvrdi_Click(object sender, RoutedEventArgs e)
     {

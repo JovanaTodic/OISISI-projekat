@@ -11,16 +11,24 @@
         WindowStartupLocation="CenterOwner">
 
     <Window.Resources>
+        <ControlTemplate x:Key="ValidationTemplate">
+            <StackPanel>
+                <AdornedElementPlaceholder/>
+                <TextBlock Text="{Binding [0].ErrorContent}" Foreground="Red" FontSize="11" Margin="0"/>
+            </StackPanel>
+        </ControlTemplate>
         <Style TargetType="TextBlock">
-            <Setter Property="Margin" Value="0,6,10,6"/>
+            <Setter Property="Margin" Value="0,6,10,18"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
         </Style>
         <Style TargetType="TextBox">
-            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Margin" Value="0,4,0,16"/>
             <Setter Property="Padding" Value="3"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}"/>
         </Style>
         <Style TargetType="DatePicker">
-            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Margin" Value="0,4,0,16"/>
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationTemplate}"/>
         </Style>
     </Window.Resources>
 
@@ -46,47 +54,47 @@
 
         <TextBlock Grid.Row="0" Text="Ime *"/>
         <TextBox Grid.Row="0" Grid.Column="1"
-                 Text="{Binding Autor.Ime, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Ime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="1" Text="Prezime *"/>
         <TextBox Grid.Row="1" Grid.Column="1"
-                 Text="{Binding Autor.Prezime, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Prezime, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="2" Text="Datum rođenja *"/>
         <DatePicker Grid.Row="2" Grid.Column="1" x:Name="dpDatumRodjenja"
-                    SelectedDate="{Binding Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged}"/>
+                    SelectedDate="{Binding Autor.DatumRodjenja, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="3" Text="Telefon *"/>
         <TextBox Grid.Row="3" Grid.Column="1"
-                 Text="{Binding Autor.Telefon, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Telefon, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="4" Text="E-mail *"/>
         <TextBox Grid.Row="4" Grid.Column="1"
-                 Text="{Binding Autor.Email, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Email, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="5" Text="Broj lične karte *"/>
         <TextBox Grid.Row="5" Grid.Column="1"
-                 Text="{Binding Autor.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.BrojLicneKarte, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="6" Text="Godine iskustva *"/>
-        <TextBox Grid.Row="6" Grid.Column="1" PreviewTextInput="Cifre_PreviewTextInput"
-                 Text="{Binding Autor.GodineIskustva, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"/>
+        <TextBox Grid.Row="6" Grid.Column="1"
+                 Text="{Binding Autor.GodineIskustva, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="7" Text="Ulica *"/>
         <TextBox Grid.Row="7" Grid.Column="1"
-                 Text="{Binding Autor.Ulica, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Ulica, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="8" Text="Broj *"/>
         <TextBox Grid.Row="8" Grid.Column="1"
-                 Text="{Binding Autor.Broj, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Broj, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="9" Text="Grad *"/>
         <TextBox Grid.Row="9" Grid.Column="1"
-                 Text="{Binding Autor.Grad, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Grad, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <TextBlock Grid.Row="10" Text="Država *"/>
         <TextBox Grid.Row="10" Grid.Column="1"
-                 Text="{Binding Autor.Drzava, UpdateSourceTrigger=PropertyChanged}"/>
+                 Text="{Binding Autor.Drzava, UpdateSourceTrigger=PropertyChanged, ValidatesOnDataErrors=True}"/>
 
         <StackPanel Grid.Row="11" Grid.ColumnSpan="2" Orientation="Horizontal"
                     HorizontalAlignment="Right" Margin="0,12,0,0">
