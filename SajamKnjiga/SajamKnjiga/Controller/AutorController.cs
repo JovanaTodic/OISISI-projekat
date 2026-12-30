@@ -22,6 +22,12 @@ public class AutorController
         return _autorDao.GetAllAutori();
     }
 
+    // Svi autori, sortirani po zadatoj koloni (prazan kriterijum = redosled iz fajla).
+    public List<Autor> GetAllAutori(string sortCriteria, SortDirection sortDirection)
+    {
+        return _autorDao.GetAllAutori(1, int.MaxValue, sortCriteria, sortDirection);
+    }
+
     public Autor Add(Autor autor)
     {
         return _autorDao.AddAutor(autor);

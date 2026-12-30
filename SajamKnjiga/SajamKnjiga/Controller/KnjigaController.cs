@@ -27,6 +27,12 @@ public class KnjigaController
         return _knjigaDao.GetAllKnjige();
     }
 
+    // Sve knjige, sortirane po zadatoj koloni (prazan kriterijum = redosled iz fajla).
+    public List<Knjiga> GetAllKnjige(string sortCriteria, SortDirection sortDirection)
+    {
+        return _knjigaDao.GetAllKnjige(1, int.MaxValue, sortCriteria, sortDirection);
+    }
+
     public bool IsbnPostoji(string isbn, int ignoreId = 0)
     {
         return _knjigaDao.IsbnPostoji(isbn, ignoreId);

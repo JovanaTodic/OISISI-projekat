@@ -1,13 +1,14 @@
-using System.Collections.ObjectModel;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Input;
-using System.Windows.Threading;
 using SajamKnjiga.Controller;
 using SajamKnjiga.Model;
 using SajamKnjiga.Observer;
 using SajamKnjigaWpf.DTO;
 using SajamKnjigaWpf.View;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace SajamKnjigaWpf;
 
@@ -292,6 +293,38 @@ public partial class MainWindow : Window, IObserver
         }
     }
 
+    // #sortiranje_autora i #sortiranje_knjiga (8.20): izabrana kolona i smjer
+    private string _sortAutori = "";
+    private SortDirection _smerAutori = SortDirection.Ascending;
+    private string _sortKnjige = "";
+    private SortDirection _smerKnjige = SortDirection.Ascending;
+
+    private void Autori_Sorting(object sender, DataGridSortingEventArgs e)
+    {
+        (_sortAutori, _smerAutori) = PromeniSortiranje((DataGrid)sender, e);
+        PrikaziAutore();
+    }
+
+    private void Knjige_Sorting(object sender, DataGridSortingEventArgs e)
+    {
+        (_sortKnjige, _smerKnjige) = PromeniSortiranje((DataGrid)sender, e);
+        PrikaziKnjige();
+    }
+
+    // Prvi klik na zaglavlje sortira rastuce, svaki sledeci klik na istu kolonu menja smjer.
+    private static (string, SortDirection) PromeniSortiranje(DataGrid tabela, DataGridSortingEventArgs e)
+    {
+        e.Handled = true;   // ne sortira DataGrid, nego DAO, nad svim podacima
+
+        bool opadajuce = e.Column.SortDirection == ListSortDirection.Ascending;
+
+        foreach (DataGridColumn kolona in tabela.Columns)
+            kolona.SortDirection = null;
+        e.Column.SortDirection = opadajuce ? ListSortDirection.Descending : ListSortDirection.Ascending;
+
+        return (e.Column.SortMemberPath, opadajuce ? SortDirection.Descending : SortDirection.Ascending);
+    }
+
     private string _upitAutori = "";
 
     // #pretraga_autora: "prezime" ili "prezime, ime"
@@ -300,7 +333,7 @@ public partial class MainWindow : Window, IObserver
         string[] delovi = _upitAutori.Split(',',
             StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
 
-        var filtrirani = _controllers.AutorController.GetAllAutori().Where(a =>
+        var filtrirani = _controllers.AutorController.GetAllAutori(_sortAutori, _smerAutori).Where(a =>
             (delovi.Length < 1 || a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase)) &&
             (delovi.Length < 2 || a.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase)));
 
@@ -313,7 +346,7 @@ public partial class MainWindow : Window, IObserver
     // #pretraga_knjiga: dio naziva ili dio ISBN-a
     private void PrikaziKnjige()
     {
-        var filtrirane = _controllers.KnjigaController.GetAllKnjige().Where(k =>
+        var filtrirane = _controllers.KnjigaController.GetAllKnjige(_sortKnjige, _smerKnjige).Where(k =>
             k.Naziv.Contains(_upitKnjige, StringComparison.OrdinalIgnoreCase) ||
             k.Isbn.Contains(_upitKnjige, StringComparison.OrdinalIgnoreCase));
 

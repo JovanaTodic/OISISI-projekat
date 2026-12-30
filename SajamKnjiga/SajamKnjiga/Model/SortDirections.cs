@@ -1,4 +1,4 @@
-﻿namespace SajamKnjiga.DAO;
+﻿namespace SajamKnjiga.Model;
 
 public enum SortDirection
 {

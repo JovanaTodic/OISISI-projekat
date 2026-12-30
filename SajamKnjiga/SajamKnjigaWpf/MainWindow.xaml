@@ -141,13 +141,14 @@
             <TabItem x:Name="tabAutori" Header="Autori">
                 <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                           ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
-                          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}">
+                          SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}"
+                           Sorting="Autori_Sorting">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
                         <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*"/>
+                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*" CanUserSort="False"/>
                         <DataGridTextColumn Header="Datum rođenja"
-                                            Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*"/>
+                                            Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*"  CanUserSort="False"/>
                         <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*"/>
                     </DataGrid.Columns>
                 </DataGrid>
@@ -156,7 +157,8 @@
             <TabItem x:Name="tabKnjige" Header="Knjige">
                 <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                           ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
-                          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}">
+                          SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}"
+                          Sorting="Knjige_Sorting">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
                         <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
