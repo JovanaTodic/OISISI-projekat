@@ -81,13 +81,9 @@ public partial class MainWindow : Window, IObserver
         foreach (Posetilac p in _controllers.PosetilacController.GetAllPosetioci())
             Posetioci.Add(new PosetilacDTO(p));
 
-        Autori.Clear();
-        foreach (Autor a in _controllers.AutorController.GetAllAutori())
-            Autori.Add(new AutorDTO(a));
+        PrikaziAutore();
 
-        Knjige.Clear();
-        foreach (Knjiga k in _controllers.KnjigaController.GetAllKnjige())
-            Knjige.Add(new KnjigaDTO(k));
+        PrikaziKnjige();
     }
 
     // ---------- Menu Bar (8.6) ----------
@@ -286,32 +282,42 @@ public partial class MainWindow : Window, IObserver
         }
         else if (tabControl.SelectedItem == tabAutori)
         {
-            Autori.Clear();
-            var svi = _controllers.AutorController.GetAllAutori();
-            if (string.IsNullOrEmpty(query))
-            {
-                foreach (var a in svi) Autori.Add(new AutorDTO(a));
-                return;
-            }
-            string[] delovi = query.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
-            IEnumerable<Autor> filtrirani = delovi.Length switch
-            {
-                1 => svi.Where(a => a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase)),
-                >= 2 => svi.Where(a => a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase) &&
-                                       a.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase)),
-                _ => svi
-            };
-            foreach (var a in filtrirani) Autori.Add(new AutorDTO(a));
+            _upitAutori = query;
+            PrikaziAutore();
         }
         else if (tabControl.SelectedItem == tabKnjige)
         {
-            Knjige.Clear();
-            var sve = _controllers.KnjigaController.GetAllKnjige();
-            var filtrirane = string.IsNullOrEmpty(query)
-                ? sve
-                : sve.Where(k => k.Naziv.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                                 k.Isbn.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
-            foreach (var k in filtrirane) Knjige.Add(new KnjigaDTO(k));
+            _upitKnjige = query;
+            PrikaziKnjige();
         }
+    }
+
+    private string _upitAutori = "";
+
+    // #pretraga_autora: "prezime" ili "prezime, ime"
+    private void PrikaziAutore()
+    {
+        string[] delovi = _upitAutori.Split(',',
+            StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+
+        var filtrirani = _controllers.AutorController.GetAllAutori().Where(a =>
+            (delovi.Length < 1 || a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase)) &&
+            (delovi.Length < 2 || a.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase)));
+
+        Autori.Clear();
+        foreach (var a in filtrirani) Autori.Add(new AutorDTO(a));
+    }
+
+    private string _upitKnjige = "";
+
+    // #pretraga_knjiga: dio naziva ili dio ISBN-a
+    private void PrikaziKnjige()
+    {
+        var filtrirane = _controllers.KnjigaController.GetAllKnjige().Where(k =>
+            k.Naziv.Contains(_upitKnjige, StringComparison.OrdinalIgnoreCase) ||
+            k.Isbn.Contains(_upitKnjige, StringComparison.OrdinalIgnoreCase));
+
+        Knjige.Clear();
+        foreach (var k in filtrirane) Knjige.Add(new KnjigaDTO(k));
     }
 }
