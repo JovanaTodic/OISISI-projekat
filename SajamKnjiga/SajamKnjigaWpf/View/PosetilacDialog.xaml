@@ -76,7 +76,9 @@
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
-                <Button Grid.Row="0" Content="Poništi kupovinu" Width="130" HorizontalAlignment="Left" Margin="0,0,0,8" Click="PonistiKupovinu_Click"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button Content="Poništi kupovinu" Width="130" Margin="0,0,8,0" Click="PonistiKupovinu_Click"/>
+                </StackPanel>
                 <DataGrid Grid.Row="1" x:Name="dgKupljene" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
@@ -101,6 +103,7 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <Button Content="Dodaj" Width="90" Margin="0,0,8,0" Click="DodajZelju_Click"/>
                     <Button Content="Obriši" Width="90" Margin="0,0,8,0" Click="ObrisiZelju_Click"/>
+                    <Button Content="Kupovina" Width="90" Click="DodajKupovina_Click"/>
                 </StackPanel>
                 <DataGrid Grid.Row="1" x:Name="dgZelje" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectedValuePath="Id">
                     <DataGrid.Columns>

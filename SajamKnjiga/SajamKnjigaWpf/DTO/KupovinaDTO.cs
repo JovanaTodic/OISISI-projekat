@@ -3,135 +3,64 @@ using SajamKnjiga.Model;
 
 namespace SajamKnjigaWpf.DTO
 {
-    public class KupovinaDTO : INotifyPropertyChanged
+    public class KupovinaDTO : INotifyPropertyChanged, IDataErrorInfo
     {
-        public int Id { get; set; }
+        public int PosetilacId { get; set; }
+        public int KnjigaId { get; set; }
+        public string Isbn { get; set; } = "";
+        public string Naziv { get; set; } = "";
 
-        private int posetilacId;
-        public int PosetilacId
+        private string ocena = "";
+        public string Ocena
+        {
+            get { return ocena; }
+            set { ocena = value; OnPropertyChanged("Ocena"); }
+        }
+
+        private DateTime? datumKupovine;
+        public DateTime? DatumKupovine
+        {
+            get { return datumKupovine; }
+            set { datumKupovine = value; OnPropertyChanged("DatumKupovine"); }
+        }
+
+        public string Error => null!;
+
+        public string this[string columnName]
         {
             get
             {
-                return posetilacId;
-            }
-            set
-            {
-                if (value != posetilacId)
+                if (columnName == "Ocena" && (!int.TryParse(ocena, out int o) || o < 1 || o > 5))
+                    return "Unesite broj od 1 do 5";
+                if (columnName == "DatumKupovine")
                 {
-                    posetilacId = value;
-                    OnPropertyChanged("PosetilacId");
+                    if (datumKupovine is null) return "Obavezno polje";
+                    if (datumKupovine > DateTime.Today) return "Datum ne može biti u budućnosti";
                 }
+                return null!;
             }
         }
 
-        private int knjigaId;
-        public int KnjigaId
-        {
-            get
-            {
-                return knjigaId;
-            }
-            set
-            {
-                if (value != knjigaId)
-                {
-                    knjigaId = value;
-                    OnPropertyChanged("KnjigaId");
-                }
-            }
-        }
-
-        private DateTime datumKupovine = DateTime.Today;
-        public DateTime DatumKupovine
-        {
-            get
-            {
-                return datumKupovine;
-            }
-            set
-            {
-                if (value != datumKupovine)
-                {
-                    datumKupovine = value;
-                    OnPropertyChanged("DatumKupovine");
-                }
-            }
-        }
-
-        private int ocena = 5;   // 1-5
-        public int Ocena
-        {
-            get
-            {
-                return ocena;
-            }
-            set
-            {
-                if (value != ocena)
-                {
-                    ocena = value;
-                    OnPropertyChanged("Ocena");
-                }
-            }
-        }
-
-        private string komentar = "";
-        public string Komentar
-        {
-            get
-            {
-                return komentar;
-            }
-            set
-            {
-                if (value != komentar)
-                {
-                    komentar = value;
-                    OnPropertyChanged("Komentar");
-                }
-            }
-        }
-
-        // samo za prikaz
-        public string PosetilacImePrezime { get; private set; } = "";
-        public string KnjigaNaziv { get; private set; } = "";
+        public bool IsValid => this["Ocena"] == null && this["DatumKupovine"] == null;
 
         public Kupovina ToKupovina()
         {
-            Kupovina kupovina = new Kupovina();
-            kupovina.Id = Id;
-            kupovina.PosetilacId = posetilacId;
-            kupovina.KnjigaId = knjigaId;
-            kupovina.DatumKupovine = datumKupovine;
-            kupovina.Ocena = ocena;
-            kupovina.Komentar = komentar;
-            return kupovina;
-        }
-
-        public KupovinaDTO()
-        {
+            return new Kupovina
+            {
+                PosetilacId = PosetilacId,
+                KnjigaId = KnjigaId,
+                DatumKupovine = datumKupovine!.Value,
+                Ocena = int.Parse(ocena),
+                Komentar = ""
+            };
         }
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
-        public KupovinaDTO(Kupovina kupovina)
-        {
-            Id = kupovina.Id;
-            posetilacId = kupovina.PosetilacId;
-            knjigaId = kupovina.KnjigaId;
-            datumKupovine = kupovina.DatumKupovine;
-            ocena = kupovina.Ocena;
-            komentar = kupovina.Komentar ?? "";
-            PosetilacImePrezime = kupovina.Posetilac is null ? "" : $"{kupovina.Posetilac.Ime} {kupovina.Posetilac.Prezime}";
-            KnjigaNaziv = kupovina.Knjiga is null ? "" : kupovina.Knjiga.Naziv;
-        }
-
         protected virtual void OnPropertyChanged(string name)
         {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged(this, new PropertyChangedEventArgs(name));
-            }
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("IsValid"));
         }
     }
 }

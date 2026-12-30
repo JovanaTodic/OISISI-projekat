@@ -80,6 +80,37 @@ public partial class PosetilacDialog : Window
         OsveziKupljene();
     }
 
+    // #upis_kupovine
+    private void DodajKupovina_Click(object sender, RoutedEventArgs e)
+    {
+        if (dgZelje.SelectedValue is not int knjigaId)
+        {
+            MessageBox.Show(this, "Izaberite knjigu.", "Kupovina knjige");
+            return;
+        }
+        var knjiga = _controllers.KnjigaController.GetAllKnjige().Find(k => k.Id == knjigaId);
+        if (knjiga is null) return;
+
+        var dialog = new KupovinaDialog(new KupovinaDTO
+        {
+            PosetilacId = Posetilac.Id,
+            KnjigaId = knjiga.Id,
+            Isbn = knjiga.Isbn,
+            Naziv = knjiga.Naziv
+        })
+        { Owner = this };
+        if (dialog.ShowDialog() != true) return;
+
+        if (_controllers.KupovinaController.Add(dialog.Kupovina.ToKupovina()) is null)
+        {
+            MessageBox.Show(this, "Kupovina nije upisana.", "Greška");
+            return;
+        }
+        _controllers.PosetilacController.UkloniIzListeZelja(Posetilac.Id, knjigaId);
+        OsveziZelje();
+        OsveziKupljene();
+    }
+
     private SajamKnjiga.Model.Posetilac? TrenutniPosetilac()
     {
         return _controllers.PosetilacController.GetAllPosetioci().Find(p => p.Id == Posetilac.Id);
