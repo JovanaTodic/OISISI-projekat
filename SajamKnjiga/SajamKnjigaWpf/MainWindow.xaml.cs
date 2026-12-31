@@ -9,6 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf;
 
@@ -48,6 +49,12 @@ public partial class MainWindow : Window, IObserver
         _clockTimer.Tick += (_, _) => UpdateClock();
         _clockTimer.Start();
 
+        Localization.TranslationSource.Instance.PropertyChanged += (_, _) =>
+        {
+            Update();
+            UpdateStatusBar();
+        };
+
         Update();
         UpdateStatusBar();
     }
@@ -62,12 +69,12 @@ public partial class MainWindow : Window, IObserver
         if (txtStatusApp == null || tabControl == null) return;
         string tabNaziv = tabControl.SelectedItem switch
         {
-            TabItem t when t == tabPosetioci => "Posetioci",
-            TabItem t when t == tabAutori => "Autori",
-            TabItem t when t == tabKnjige => "Knjige",
+            TabItem t when t == tabPosetioci => T("Visitors"),
+            TabItem t when t == tabAutori => T("Authors"),
+            TabItem t when t == tabKnjige => T("Books"),
             _ => ""
         };
-        txtStatusApp.Text = $"Sajam knjiga - {tabNaziv}";
+        txtStatusApp.Text = $"{T("AppName")} - {tabNaziv}";
     }
 
     private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -90,7 +97,7 @@ public partial class MainWindow : Window, IObserver
     // ---------- Menu Bar (8.6) ----------
     private void Save_Executed(object sender, ExecutedRoutedEventArgs e)
     {
-        MessageBox.Show("Stanje aplikacije je sačuvano.", "Sačuvaj", MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show(T("Saved"), T("SaveTitle"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void Close_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -153,7 +160,7 @@ public partial class MainWindow : Window, IObserver
         {
             if (SelectedAutor == null)
             {
-                MessageBox.Show("Izaberite autora kojeg želite da izmenite.", "Izmena autora",
+                MessageBox.Show(T("PickAuthorEdit"), T("EditAuthor"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -165,7 +172,7 @@ public partial class MainWindow : Window, IObserver
             // #izmena_posetioca
             if (SelectedPosetilac == null)
             {
-                MessageBox.Show("Izaberite posetioca kojeg želite da izmenite.", "Izmena posetioca",
+                MessageBox.Show(T("PickVisitorEdit"), T("EditVisitor"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -177,7 +184,7 @@ public partial class MainWindow : Window, IObserver
             // #izmena_knjige
             if (SelectedKnjiga == null)
             {
-                MessageBox.Show("Izaberite knjigu koju želite da izmenite.", "Izmena knjige",
+                MessageBox.Show(T("PickBookEdit"), T("EditBook"),
                     MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
@@ -207,12 +214,12 @@ public partial class MainWindow : Window, IObserver
     {
         if (SelectedPosetilac == null)
         {
-            MessageBox.Show("Izaberite posetioca kojeg želite da obrišete.", "Brisanje posetioca",
+            MessageBox.Show(T("PickVisitorDelete"), T("DeleteVisitor"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
-        if (MessageBox.Show("Da li ste sigurni da želite da obrišete posetioca?", "Brisanje posetioca",
+        if (MessageBox.Show(T("AskDeleteVisitor"), T("DeleteVisitor"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _controllers.PosetilacController.Delete(SelectedPosetilac.Id);
@@ -222,19 +229,19 @@ public partial class MainWindow : Window, IObserver
     {
         if (SelectedAutor == null)
         {
-            MessageBox.Show("Izaberite autora kojeg želite da obrišete.", "Brisanje autora",
+            MessageBox.Show(T("PickAuthorDelete"), T("DeleteAuthor"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
         if (_controllers.AutorController.JeJedinAutorNekeKnjige(SelectedAutor.Id))
         {
-            MessageBox.Show("Autor je jedini autor bar jedne knjige i ne može se obrisati.", "Brisanje autora",
+            MessageBox.Show(T("SoleAuthor"), T("DeleteAuthor"),
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        if (MessageBox.Show("Da li ste sigurni da želite da obrišete autora?", "Brisanje autora",
+        if (MessageBox.Show(T("AskDeleteAuthor"), T("DeleteAuthor"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _controllers.AutorController.Delete(SelectedAutor.Id);
@@ -244,13 +251,13 @@ public partial class MainWindow : Window, IObserver
     {
         if (SelectedKnjiga == null)
         {
-            MessageBox.Show("Izaberite knjigu koju želite da obrišete.", "Brisanje knjige",
+            MessageBox.Show(T("PickBookDelete"), T("DeleteBook"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
-        if (MessageBox.Show("Da li ste sigurni da želite da obrišete knjigu? Biće obrisane i sve njene kupovine.",
-                "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(T("AskDeleteBook"),
+                T("DeleteBook"), MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _controllers.KnjigaController.Delete(SelectedKnjiga.Id);
     }
@@ -361,9 +368,19 @@ public partial class MainWindow : Window, IObserver
 
         if (tabControl.SelectedItem != tabPosetioci || posetilac is null)
         {
-            MessageBox.Show(this, "Izaberite posetioca.", "Autori sa liste želja");
+            MessageBox.Show(this, T("PickVisitor"), T("WishAuthors"));
             return;
         }
         new PosetilacAutoriWindow(posetilac) { Owner = this }.ShowDialog();
+    }
+
+    private void Srpski_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        ((App)Application.Current).ChangeLanguage("sr-RS");
+    }
+
+    private void Engleski_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        ((App)Application.Current).ChangeLanguage("en-US");
     }
 }

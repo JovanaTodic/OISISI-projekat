@@ -1,7 +1,8 @@
 <Window x:Class="SajamKnjigaWpf.View.IzdavaciWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Izdavači" Width="850" Height="560"
+                xmlns:loc="clr-namespace:SajamKnjigaWpf.Localization"
+        Title="{loc:Loc Publishers}" Width="850" Height="560"
         WindowStartupLocation="CenterOwner">
     <Grid Margin="12">
         <Grid.RowDefinitions>
@@ -13,47 +14,47 @@
         <DataGrid x:Name="dgIzdavaci" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                   SelectionChanged="Izdavaci_SelectionChanged">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="*"/>
-                <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
-                <DataGridTextColumn Header="Šef" Binding="{Binding SefImePrezime}" Width="2*"/>
+                <DataGridTextColumn Header="{loc:Loc Code}" Binding="{Binding Sifra}" Width="*"/>
+                <DataGridTextColumn Header="{loc:Loc Title}" Binding="{Binding Naziv}" Width="2*"/>
+                <DataGridTextColumn Header="{loc:Loc Head}" Binding="{Binding SefImePrezime}" Width="2*"/>
             </DataGrid.Columns>
         </DataGrid>
 
         <TabControl Grid.Row="1" Margin="0,10,0,0">
-            <TabItem Header="Autori">
+            <TabItem Header="{loc:Loc Authors}">
                 <DockPanel Margin="6">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
-                        <TextBox x:Name="txtPretraga" Width="200" ToolTip="Prezime ili Prezime, Ime"/>
-                        <Button Content="Pretraži" Padding="10,2" Margin="6,0,0,0" Click="Pretrazi_Click"/>
-                        <Button Content="Postavi za šefa izdavača" Padding="10,2" Margin="20,0,0,0" Click="PostaviSefa_Click"/>
+                        <TextBox x:Name="txtPretraga" Width="200" ToolTip="{loc:Loc SearchHint}"/>
+                        <Button Content="{loc:Loc SearchButton}" Padding="10,2" Margin="6,0,0,0" Click="Pretrazi_Click"/>
+                        <Button Content="{loc:Loc SetHead}" Padding="10,2" Margin="20,0,0,0" Click="PostaviSefa_Click"/>
                     </StackPanel>
                     <DataGrid x:Name="dgAutori" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Ime" Binding="{Binding Ime}"/>
-                            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}"/>
-                            <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}"/>
-                            <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" Width="*"/>
-                            <DataGridTextColumn Header="Telefon" Binding="{Binding Telefon}"/>
-                            <DataGridTextColumn Header="E-mejl" Binding="{Binding Email}"/>
-                            <DataGridTextColumn Header="Iskustvo" Binding="{Binding GodineIskustva}"/>
+                            <DataGridTextColumn Header="{loc:Loc FirstName}" Binding="{Binding Ime}"/>
+                            <DataGridTextColumn Header="{loc:Loc LastName}" Binding="{Binding Prezime}"/>
+                            <DataGridTextColumn Header="{loc:Loc BirthDate}" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}"/>
+                            <DataGridTextColumn Header="{loc:Loc Address}" Binding="{Binding Adresa}" Width="*"/>
+                            <DataGridTextColumn Header="{loc:Loc Phone}" Binding="{Binding Telefon}"/>
+                            <DataGridTextColumn Header="{loc:Loc Email}" Binding="{Binding Email}"/>
+                            <DataGridTextColumn Header="{loc:Loc ExpShort}" Binding="{Binding GodineIskustva}"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
             </TabItem>
-            <TabItem Header="Knjige">
+            <TabItem Header="{loc:Loc Books}">
                 <DataGrid x:Name="dgKnjige" Margin="6" AutoGenerateColumns="False" IsReadOnly="True">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}"/>
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}"/>
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}"/>
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}"/>
+                        <DataGridTextColumn Header="{loc:Loc Title}" Binding="{Binding Naziv}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc Genre}" Binding="{Binding Zanr}"/>
+                        <DataGridTextColumn Header="{loc:Loc Year}" Binding="{Binding GodinaIzdanja}"/>
+                        <DataGridTextColumn Header="{loc:Loc Price}" Binding="{Binding Cena}"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
         </TabControl>
 
-        <Button Grid.Row="2" Content="Zatvori" Width="90" Padding="4" Margin="0,10,0,0"
+        <Button Grid.Row="2" Content="{loc:Loc Close}" Width="90" Padding="4" Margin="0,10,0,0"
                 HorizontalAlignment="Right" IsCancel="True"/>
     </Grid>
 </Window>

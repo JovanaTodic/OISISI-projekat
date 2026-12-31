@@ -3,18 +3,19 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                xmlns:loc="clr-namespace:SajamKnjigaWpf.Localization"
         xmlns:local="clr-namespace:SajamKnjigaWpf.View"
         mc:Ignorable="d"
-        Title="Autori sa liste želja" Width="500" Height="350"
+        Title="{loc:Loc WishAuthors}" Width="500" Height="350"
         ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
     <DockPanel Margin="10">
         <TextBox x:Name="txtPretraga" DockPanel.Dock="Top" Margin="0,0,0,8" Padding="3"
-                 ToolTip="Prezime ili prezime, ime" TextChanged="Pretraga_TextChanged"/>
+                 ToolTip="{loc:Loc SearchHint}" TextChanged="Pretraga_TextChanged"/>
         <DataGrid x:Name="dgAutori" AutoGenerateColumns="False" IsReadOnly="True">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*"/>
+                <DataGridTextColumn Header="{loc:Loc FirstName}" Binding="{Binding Ime}" Width="*"/>
+                <DataGridTextColumn Header="{loc:Loc LastName}" Binding="{Binding Prezime}" Width="*"/>
+                <DataGridTextColumn Header="{loc:Loc Email}" Binding="{Binding Email}" Width="2*"/>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

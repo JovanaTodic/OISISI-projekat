@@ -2,6 +2,7 @@
 using SajamKnjiga.Controller;
 using SajamKnjiga.Model;
 using SajamKnjigaWpf.DTO;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.View;
 
@@ -19,10 +20,13 @@ public partial class PosetilacDialog : Window
         Posetilac = zaIzmenu?.Clone() ?? new PosetilacDTO();
         DataContext = this;
 
-        cbStatus.ItemsSource = Enum.GetValues(typeof(StatusPosetioca));
-        cbStatus.SelectedItem = Posetilac.Status;
+        cbStatus.ItemsSource = Enum.GetValues<StatusPosetioca>()
+            .Select(v => new { Vrednost = v, Tekst = v == StatusPosetioca.Vip ? "VIP" : T("Regular") }).ToList();
+        cbStatus.DisplayMemberPath = "Tekst";
+        cbStatus.SelectedValuePath = "Vrednost";
+        cbStatus.SelectedValue = Posetilac.Status;
         dpDatumRodjenja.DisplayDateEnd = DateTime.Today;
-        Title = _izmena ? "Izmena posetioca" : "Dodavanje posetioca";
+        Title = _izmena ? T("EditVisitor") : T("AddVisitor");
 
         tabKupljene.Visibility = _izmena ? Visibility.Visible : Visibility.Collapsed;
         tabZelje.Visibility = _izmena ? Visibility.Visible : Visibility.Collapsed;
@@ -42,13 +46,13 @@ public partial class PosetilacDialog : Window
             .ToList();
         dgKupljene.ItemsSource = kupovine;
         double prosek = kupovine.Count > 0 ? kupovine.Average(k => k.Ocena) : 0;
-        txtProsecnaOcena.Text = $"Prosečna ocena: {prosek:0.00}";
-        txtPotroseno.Text = $"Potrošeno: {kupovine.Sum(k => k.Cena):0.00} RSD";
+        txtProsecnaOcena.Text = $"{T("AvgRating")}: {prosek:0.00}";
+        txtPotroseno.Text = $"{T("Spent")}: {kupovine.Sum(k => k.Cena):0.00} RSD";
     }
 
     private void Potvrdi_Click(object sender, RoutedEventArgs e)
     {
-        if (cbStatus.SelectedItem is StatusPosetioca s)
+        if (cbStatus.SelectedValue is StatusPosetioca s)
             Posetilac.Status = s;
 
         Posetilac? rezultat = _izmena
@@ -56,7 +60,7 @@ public partial class PosetilacDialog : Window
             : _controllers.PosetilacController.Add(Posetilac.ToPosetilac());
         if (rezultat is null)
         {
-            MessageBox.Show(this, "Broj članske karte već postoji.", "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, T("CardExists"), T("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
 
@@ -67,10 +71,10 @@ public partial class PosetilacDialog : Window
     {
         if (dgKupljene.SelectedItem is not KupljenaRed selected)
         {
-            MessageBox.Show(this, "Izaberite kupovinu koju želite da poništite.", "Poništi kupovinu");
+            MessageBox.Show(this, T("PickPurchase"), T("CancelPurchase"));
             return;
         }
-        if (MessageBox.Show(this, "Da li ste sigurni da želite da poništite kupovinu?", "Poništi kupovinu",
+        if (MessageBox.Show(this, T("AskCancelPurchase"), T("CancelPurchase"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _controllers.KupovinaController.Delete(selected.Id);
@@ -85,7 +89,7 @@ public partial class PosetilacDialog : Window
     {
         if (dgZelje.SelectedValue is not int knjigaId)
         {
-            MessageBox.Show(this, "Izaberite knjigu.", "Kupovina knjige");
+            MessageBox.Show(this, T("PickBook"), T("BookPurchase"));
             return;
         }
         var knjiga = _controllers.KnjigaController.GetAllKnjige().Find(k => k.Id == knjigaId);
@@ -103,7 +107,7 @@ public partial class PosetilacDialog : Window
 
         if (_controllers.KupovinaController.Add(dialog.Kupovina.ToKupovina()) is null)
         {
-            MessageBox.Show(this, "Kupovina nije upisana.", "Greška");
+            MessageBox.Show(this, T("PurchaseFailed"), T("Error"));
             return;
         }
         _controllers.PosetilacController.UkloniIzListeZelja(Posetilac.Id, knjigaId);
@@ -146,10 +150,10 @@ public partial class PosetilacDialog : Window
     {
         if (dgZelje.SelectedValue is not int knjigaId)
         {
-            MessageBox.Show(this, "Izaberite knjigu koju želite da uklonite.", "Uklanjanje knjige");
+            MessageBox.Show(this, T("PickBookRemove"), T("RemovingBook"));
             return;
         }
-        if (MessageBox.Show(this, "Da li ste sigurni da želite da uklonite knjigu iz liste želja?", "Uklanjanje knjige",
+        if (MessageBox.Show(this, T("AskRemoveWish"), T("RemovingBook"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         _controllers.PosetilacController.UkloniIzListeZelja(Posetilac.Id, knjigaId);
         OsveziZelje();

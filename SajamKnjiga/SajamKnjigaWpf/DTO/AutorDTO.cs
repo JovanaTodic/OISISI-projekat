@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using SajamKnjiga.Model;
 using System.Text.RegularExpressions;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.DTO
 {
@@ -214,19 +215,19 @@ namespace SajamKnjigaWpf.DTO
             {
                 string? greska = columnName switch
                 {
-                    "Ime" => Provjeri(ime, ImeRegex, "Dozvoljena su samo slova"),
-                    "Prezime" => Provjeri(prezime, ImeRegex, "Dozvoljena su samo slova"),
-                    "Telefon" => Provjeri(telefon, TelefonRegex, "Primjer: 060/123-456"),
-                    "Email" => Provjeri(email, EmailRegex, "Primjer: ime@mail.com"),
-                    "BrojLicneKarte" => Provjeri(brojLicneKarte, LicnaKartaRegex, "5-15 slova, cifara ili crtica"),
+                    "Ime" => Provjeri(ime, ImeRegex, T("OnlyLetters")),
+                    "Prezime" => Provjeri(prezime, ImeRegex, T("OnlyLetters")),
+                    "Telefon" => Provjeri(telefon, TelefonRegex, T("ExPhone")),
+                    "Email" => Provjeri(email, EmailRegex, T("ExEmail")),
+                    "BrojLicneKarte" => Provjeri(brojLicneKarte, LicnaKartaRegex, T("IdFormat")),
                     "Ulica" => Obavezno(ulica),
-                    "Broj" => Provjeri(broj, BrojRegex, "Primjer: 12, 12a, 5/3, bb"),
+                    "Broj" => Provjeri(broj, BrojRegex, T("ExNumber")),
                     "Grad" => Obavezno(grad),
                     "Drzava" => Obavezno(drzava),
-                    "DatumRodjenja" => datumRodjenja is null ? "Obavezno polje"
-                        : datumRodjenja > DateTime.Today ? "Datum ne može biti u budućnosti" : null,
-                    "GodineIskustva" => string.IsNullOrWhiteSpace(godineIskustva) ? "Obavezno polje"
-                        : !int.TryParse(godineIskustva, out int g) || g < 0 || g > 100 ? "Unesite cijeli broj od 0 do 100" : null,
+                    "DatumRodjenja" => datumRodjenja is null ? T("Required")
+                        : datumRodjenja > DateTime.Today ? T("FutureDate") : null,
+                    "GodineIskustva" => string.IsNullOrWhiteSpace(godineIskustva) ? T("Required")
+                        : !int.TryParse(godineIskustva, out int g) || g < 0 || g > 100 ? T("Int100") : null,
                     _ => null
                 };
                 return greska!;
@@ -235,8 +236,8 @@ namespace SajamKnjigaWpf.DTO
 
         private static string? Obavezno(string vrijednost)
         {
-            if (string.IsNullOrWhiteSpace(vrijednost)) return "Obavezno polje";
-            return vrijednost.Contains('|') ? "Znak | nije dozvoljen" : null;
+            if (string.IsNullOrWhiteSpace(vrijednost)) return T("Required");
+            return vrijednost.Contains('|') ? T("NoPipe") : null;
         }
 
         private static string? Provjeri(string vrijednost, Regex format, string poruka)

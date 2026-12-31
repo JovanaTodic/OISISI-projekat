@@ -9,6 +9,11 @@ namespace SajamKnjigaWpf
     /// </summary>
     public partial class App : Application
     {
+        // Preuzeto iz primjera sa vjezbi (LocalizationExample, App.xaml.cs)
+        public void ChangeLanguage(string lang)
+        {
+            Localization.TranslationSource.Instance.CurrentCulture = new System.Globalization.CultureInfo(lang);
+        }
     }
 
 }

@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using SajamKnjiga.Controller;
 using SajamKnjiga.Model;
 using SajamKnjigaWpf.DTO;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.View;
 
@@ -74,7 +75,7 @@ public partial class IzdavaciWindow : Window
         dynamic? autor = dgAutori.SelectedItem;
         if (izdavac is null || autor is null)
         {
-            MessageBox.Show(this, "Izaberite izdavača i autora.", "Šef izdavača",
+            MessageBox.Show(this, T("PickPublisherAuthor"), T("PublisherHead"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
@@ -82,8 +83,8 @@ public partial class IzdavaciWindow : Window
         int autorId = autor.Id;
         if (!_controllers.IzdavacController.PostaviSefa(izdavac.Id, autorId))
         {
-            MessageBox.Show(this, $"Šef mora imati najmanje {Izdavac.MinGodinaIskustvaSefa} godina iskustva.",
-                "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, string.Format(T("HeadExperience"), Izdavac.MinGodinaIskustvaSefa),
+                T("Error"), MessageBoxButton.OK, MessageBoxImage.Error);
             return;
         }
 

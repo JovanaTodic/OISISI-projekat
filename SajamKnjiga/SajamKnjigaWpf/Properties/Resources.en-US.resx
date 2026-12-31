@@ -1,0 +1,462 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AboutAuthors">
+		<value>Authors:</value>
+	</data>
+	<data name="AboutText">
+		<value>Information system for book fair management (OISISI 2025/2026).</value>
+	</data>
+	<data name="AboutTitle">
+		<value>About - Book Fair</value>
+	</data>
+	<data name="AboutVersion">
+		<value>Book Fair v1.0</value>
+	</data>
+	<data name="Add">
+		<value>Add</value>
+	</data>
+	<data name="AddAuthor">
+		<value>Add author</value>
+	</data>
+	<data name="AddAuthorToBook">
+		<value>Add author</value>
+	</data>
+	<data name="AddBook">
+		<value>Add book</value>
+	</data>
+	<data name="AddVisitor">
+		<value>Add visitor</value>
+	</data>
+	<data name="Address">
+		<value>Address</value>
+	</data>
+	<data name="AppName">
+		<value>Book Fair</value>
+	</data>
+	<data name="AskCancelPurchase">
+		<value>Are you sure you want to cancel the purchase?</value>
+	</data>
+	<data name="AskDeleteAuthor">
+		<value>Are you sure you want to delete the author?</value>
+	</data>
+	<data name="AskDeleteBook">
+		<value>Are you sure you want to delete the book? All its purchases will be deleted too.</value>
+	</data>
+	<data name="AskDeleteVisitor">
+		<value>Are you sure you want to delete the visitor?</value>
+	</data>
+	<data name="AskRemoveAuthor">
+		<value>Are you sure you want to remove the author?</value>
+	</data>
+	<data name="AskRemoveWish">
+		<value>Are you sure you want to remove the book from the wish list?</value>
+	</data>
+	<data name="Author">
+		<value>Author</value>
+	</data>
+	<data name="AuthorReq">
+		<value>Author *</value>
+	</data>
+	<data name="Authors">
+		<value>Authors</value>
+	</data>
+	<data name="AvgRating">
+		<value>Average rating</value>
+	</data>
+	<data name="Bio1">
+		<value>Ognjen Ristić - student 1: visitors, purchases, publishers (model, DAO, views, dialogs).</value>
+	</data>
+	<data name="Bio2">
+		<value>Jovana Todić - student 2: authors, books, addresses (model, DAO, views, dialogs).</value>
+	</data>
+	<data name="BirthDate">
+		<value>Date of birth</value>
+	</data>
+	<data name="BirthDateReq">
+		<value>Date of birth *</value>
+	</data>
+	<data name="Book">
+		<value>Book</value>
+	</data>
+	<data name="BookPurchase">
+		<value>Book purchase</value>
+	</data>
+	<data name="Books">
+		<value>Books</value>
+	</data>
+	<data name="Bought">
+		<value>Purchased</value>
+	</data>
+	<data name="Cancel">
+		<value>Cancel</value>
+	</data>
+	<data name="CancelPurchase">
+		<value>Cancel purchase</value>
+	</data>
+	<data name="CardExists">
+		<value>This membership card number already exists.</value>
+	</data>
+	<data name="CardNo">
+		<value>Membership card no.</value>
+	</data>
+	<data name="CardNoReq">
+		<value>Membership card no. *</value>
+	</data>
+	<data name="ChooseAuthor">
+		<value>Choose author</value>
+	</data>
+	<data name="CityReq">
+		<value>City *</value>
+	</data>
+	<data name="Close">
+		<value>Close</value>
+	</data>
+	<data name="Code">
+		<value>Code</value>
+	</data>
+	<data name="Confirm">
+		<value>Confirm</value>
+	</data>
+	<data name="ContactPhoneReq">
+		<value>Contact phone *</value>
+	</data>
+	<data name="CountryReq">
+		<value>Country *</value>
+	</data>
+	<data name="Date">
+		<value>Date</value>
+	</data>
+	<data name="Delete">
+		<value>Delete</value>
+	</data>
+	<data name="DeleteAuthor">
+		<value>Delete author</value>
+	</data>
+	<data name="DeleteBook">
+		<value>Delete book</value>
+	</data>
+	<data name="DeleteVisitor">
+		<value>Delete visitor</value>
+	</data>
+	<data name="EditAuthor">
+		<value>Edit author</value>
+	</data>
+	<data name="EditBook">
+		<value>Edit book</value>
+	</data>
+	<data name="EditVisitor">
+		<value>Edit visitor</value>
+	</data>
+	<data name="Email">
+		<value>E-mail</value>
+	</data>
+	<data name="Email2Req">
+		<value>E-mail *</value>
+	</data>
+	<data name="EmailReq">
+		<value>E-mail *</value>
+	</data>
+	<data name="English">
+		<value>English</value>
+	</data>
+	<data name="Error">
+		<value>Error</value>
+	</data>
+	<data name="ExEmail">
+		<value>Example: name@mail.com</value>
+	</data>
+	<data name="ExNumber">
+		<value>Example: 12, 12a, 5/3, bb</value>
+	</data>
+	<data name="ExPhone">
+		<value>Example: 060/123-456</value>
+	</data>
+	<data name="ExpShort">
+		<value>Experience</value>
+	</data>
+	<data name="ExperienceReq">
+		<value>Years of experience *</value>
+	</data>
+	<data name="FirstName">
+		<value>First name</value>
+	</data>
+	<data name="FirstNameReq">
+		<value>First name *</value>
+	</data>
+	<data name="FutureDate">
+		<value>The date cannot be in the future</value>
+	</data>
+	<data name="Genre">
+		<value>Genre</value>
+	</data>
+	<data name="GenreReq">
+		<value>Genre *</value>
+	</data>
+	<data name="Head">
+		<value>Head</value>
+	</data>
+	<data name="HeadExperience">
+		<value>The head must have at least {0} years of experience.</value>
+	</data>
+	<data name="IdCard">
+		<value>ID card number</value>
+	</data>
+	<data name="IdCardReq">
+		<value>ID card number *</value>
+	</data>
+	<data name="IdFormat">
+		<value>5-15 letters, digits or hyphens</value>
+	</data>
+	<data name="Info">
+		<value>Information</value>
+	</data>
+	<data name="Int100">
+		<value>Enter a whole number from 0 to 100</value>
+	</data>
+	<data name="IsbnReq">
+		<value>ISBN *</value>
+	</data>
+	<data name="Language">
+		<value>_Language</value>
+	</data>
+	<data name="LastName">
+		<value>Last name</value>
+	</data>
+	<data name="LastNameReq">
+		<value>Last name *</value>
+	</data>
+	<data name="MenuAbout">
+		<value>_About</value>
+	</data>
+	<data name="MenuClose">
+		<value>_Close</value>
+	</data>
+	<data name="MenuDelete">
+		<value>_Delete</value>
+	</data>
+	<data name="MenuEdit">
+		<value>_Edit</value>
+	</data>
+	<data name="MenuEditItem">
+		<value>_Edit</value>
+	</data>
+	<data name="MenuFile">
+		<value>_File</value>
+	</data>
+	<data name="MenuHelp">
+		<value>_Help</value>
+	</data>
+	<data name="MenuNew">
+		<value>_New</value>
+	</data>
+	<data name="MenuOpen">
+		<value>_Open</value>
+	</data>
+	<data name="MenuSave">
+		<value>_Save</value>
+	</data>
+	<data name="NeedAuthor">
+		<value>The book must have an author.</value>
+	</data>
+	<data name="No">
+		<value>No</value>
+	</data>
+	<data name="NoPipe">
+		<value>The | character is not allowed</value>
+	</data>
+	<data name="None">
+		<value>none</value>
+	</data>
+	<data name="NumberReq">
+		<value>Number *</value>
+	</data>
+	<data name="Ok">
+		<value>OK</value>
+	</data>
+	<data name="OnlyLetters">
+		<value>Only letters are allowed</value>
+	</data>
+	<data name="PagesReq">
+		<value>Number of pages *</value>
+	</data>
+	<data name="Phone">
+		<value>Phone</value>
+	</data>
+	<data name="PhoneReq">
+		<value>Phone *</value>
+	</data>
+	<data name="PickAuthor">
+		<value>Select an author.</value>
+	</data>
+	<data name="PickAuthorDelete">
+		<value>Select the author you want to delete.</value>
+	</data>
+	<data name="PickAuthorEdit">
+		<value>Select the author you want to edit.</value>
+	</data>
+	<data name="PickBook">
+		<value>Select a book.</value>
+	</data>
+	<data name="PickBookDelete">
+		<value>Select the book you want to delete.</value>
+	</data>
+	<data name="PickBookEdit">
+		<value>Select the book you want to edit.</value>
+	</data>
+	<data name="PickBookRemove">
+		<value>Select the book you want to remove.</value>
+	</data>
+	<data name="PickPublisherAuthor">
+		<value>Select a publisher and an author.</value>
+	</data>
+	<data name="PickPurchase">
+		<value>Select the purchase you want to cancel.</value>
+	</data>
+	<data name="PickVisitor">
+		<value>Select a visitor.</value>
+	</data>
+	<data name="PickVisitorDelete">
+		<value>Select the visitor you want to delete.</value>
+	</data>
+	<data name="PickVisitorEdit">
+		<value>Select the visitor you want to edit.</value>
+	</data>
+	<data name="Price">
+		<value>Price</value>
+	</data>
+	<data name="PriceReq">
+		<value>Price *</value>
+	</data>
+	<data name="Publisher">
+		<value>Publisher</value>
+	</data>
+	<data name="PublisherHead">
+		<value>Publisher head</value>
+	</data>
+	<data name="Publishers">
+		<value>Publishers</value>
+	</data>
+	<data name="Purchase">
+		<value>Purchase</value>
+	</data>
+	<data name="PurchaseDateReq">
+		<value>Purchase date *</value>
+	</data>
+	<data name="PurchaseFailed">
+		<value>The purchase was not saved.</value>
+	</data>
+	<data name="Range15">
+		<value>Enter a number from 1 to 5</value>
+	</data>
+	<data name="Rating">
+		<value>Rating</value>
+	</data>
+	<data name="RatingReq">
+		<value>Rating *</value>
+	</data>
+	<data name="Regular">
+		<value>Regular</value>
+	</data>
+	<data name="RemoveAuthor">
+		<value>Remove author</value>
+	</data>
+	<data name="RemovingAuthor">
+		<value>Remove author</value>
+	</data>
+	<data name="RemovingBook">
+		<value>Remove book</value>
+	</data>
+	<data name="Required">
+		<value>Required field</value>
+	</data>
+	<data name="SaveTitle">
+		<value>Save</value>
+	</data>
+	<data name="Saved">
+		<value>Application state has been saved.</value>
+	</data>
+	<data name="SearchBox">
+		<value>Search</value>
+	</data>
+	<data name="SearchButton">
+		<value>Search</value>
+	</data>
+	<data name="SearchHint">
+		<value>Last name, or last name, first name</value>
+	</data>
+	<data name="Serbian">
+		<value>Serbian</value>
+	</data>
+	<data name="SetHead">
+		<value>Set as publisher head</value>
+	</data>
+	<data name="SoleAuthor">
+		<value>This is the only author of at least one book and cannot be deleted.</value>
+	</data>
+	<data name="Spent">
+		<value>Spent</value>
+	</data>
+	<data name="Status">
+		<value>Status</value>
+	</data>
+	<data name="StatusReq">
+		<value>Status *</value>
+	</data>
+	<data name="StreetReq">
+		<value>Street *</value>
+	</data>
+	<data name="TipAdd">
+		<value>Add (Ctrl+N)</value>
+	</data>
+	<data name="TipDelete">
+		<value>Delete (Del)</value>
+	</data>
+	<data name="TipEdit">
+		<value>Edit (Ctrl+E)</value>
+	</data>
+	<data name="TipSearch">
+		<value>Search (Ctrl+F)</value>
+	</data>
+	<data name="TipWishAuthors">
+		<value>Wish list authors (Ctrl+W)</value>
+	</data>
+	<data name="Title">
+		<value>Title</value>
+	</data>
+	<data name="TitleReq">
+		<value>Title *</value>
+	</data>
+	<data name="Visitor">
+		<value>Visitor</value>
+	</data>
+	<data name="Visitors">
+		<value>Visitors</value>
+	</data>
+	<data name="WishAuthors">
+		<value>Wish list authors</value>
+	</data>
+	<data name="Wishes">
+		<value>Wish list</value>
+	</data>
+	<data name="Year">
+		<value>Publication year</value>
+	</data>
+	<data name="YearReq">
+		<value>Publication year *</value>
+	</data>
+	<data name="Yes">
+		<value>Yes</value>
+	</data>
+</root>

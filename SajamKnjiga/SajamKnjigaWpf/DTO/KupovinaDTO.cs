@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using SajamKnjiga.Model;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.DTO
 {
@@ -31,11 +32,11 @@ namespace SajamKnjigaWpf.DTO
             get
             {
                 if (columnName == "Ocena" && (!int.TryParse(ocena, out int o) || o < 1 || o > 5))
-                    return "Unesite broj od 1 do 5";
+                    return T("Range15");
                 if (columnName == "DatumKupovine")
                 {
-                    if (datumKupovine is null) return "Obavezno polje";
-                    if (datumKupovine > DateTime.Today) return "Datum ne može biti u budućnosti";
+                    if (datumKupovine is null) return T("Required");
+                    if (datumKupovine > DateTime.Today) return T("FutureDate");
                 }
                 return null!;
             }

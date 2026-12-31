@@ -2,6 +2,7 @@ using System.Windows;
 using SajamKnjiga.Controller;
 using SajamKnjigaWpf.DTO;
 using SajamKnjiga.Model;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.View;
 
@@ -19,7 +20,7 @@ public partial class KnjigaDialog : Window
         _izmena = zaIzmenu != null;
         Knjiga = zaIzmenu ?? new KnjigaDTO();
         DataContext = this;
-        Title = _izmena ? "Izmena knjige" : "Dodavanje knjige";
+        Title = _izmena ? T("EditBook") : T("AddBook");
         var postojeca = controllers.KnjigaController.GetAllKnjige().Find(k => k.Id == Knjiga.Id);
         if (postojeca != null) _autori.AddRange(postojeca.Autori);
         OsveziAutora();
@@ -29,7 +30,7 @@ public partial class KnjigaDialog : Window
     {
         if (_autori.Count == 0)
         {
-            MessageBox.Show(this, "Knjiga mora imati autora.", Title);
+            MessageBox.Show(this, T("NeedAuthor"), Title);
             return;
         }
 
@@ -74,7 +75,7 @@ public partial class KnjigaDialog : Window
     // #uklanjanje_autora_sa_knjige (8.25)
     private void UkloniAutora_Click(object sender, RoutedEventArgs e)
     {
-        if (MessageBox.Show(this, "Da li ste sigurni da želite da uklonite autora?", "Uklanjanje autora",
+        if (MessageBox.Show(this, T("AskRemoveAuthor"), T("RemovingAuthor"),
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _autori.Clear();

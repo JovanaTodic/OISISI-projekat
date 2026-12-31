@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using SajamKnjiga.Model;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.View;
 
@@ -17,7 +18,7 @@ public partial class SelectKnjigaDialog : Window
     {
         if (lbKnjige.SelectedValue is not int id)
         {
-            MessageBox.Show(this, "Izaberite knjigu.", "Dodavanje knjige");
+            MessageBox.Show(this, T("PickBook"), T("AddBook"));
             return;
         }
         IzabraniId = id;

@@ -1,5 +1,6 @@
 using System.Windows;
 using SajamKnjiga.Controller;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.View;
 
@@ -18,7 +19,7 @@ public partial class SelectAutorDialog : Window
     {
         if (lbAutori.SelectedValue is not int id)
         {
-            MessageBox.Show(this, "Izaberite autora.", "Odaberi autora");
+            MessageBox.Show(this, T("PickAuthor"), T("ChooseAuthor"));
             return;
         }
         IzabraniId = id;

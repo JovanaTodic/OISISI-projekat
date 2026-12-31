@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using SajamKnjiga.Controller;
 using SajamKnjigaWpf.DTO;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.View;
 
@@ -23,7 +24,7 @@ public partial class AutorDialog : Window
         DataContext = this;
 
         dpDatumRodjenja.DisplayDateEnd = DateTime.Today;   // rođenje ne može biti u budućnosti
-        Title = _izmena ? "Izmena autora" : "Dodavanje autora";
+        Title = _izmena ? T("EditAuthor") : T("AddAuthor");
     }
 
 

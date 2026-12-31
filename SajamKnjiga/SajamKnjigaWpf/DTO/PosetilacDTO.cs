@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using SajamKnjiga.Model;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.DTO
 {
@@ -218,7 +219,7 @@ namespace SajamKnjigaWpf.DTO
         {
             get
             {
-                return status == StatusPosetioca.Vip ? "VIP" : "Redovan";
+                return status == StatusPosetioca.Vip ? "VIP" : T("Regular");
             }
         }
 

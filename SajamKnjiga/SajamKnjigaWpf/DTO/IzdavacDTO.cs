@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using SajamKnjiga.Model;
+using static SajamKnjigaWpf.Localization.TranslationSource;
 
 namespace SajamKnjigaWpf.DTO
 {
@@ -67,7 +68,7 @@ namespace SajamKnjigaWpf.DTO
             sifra = izdavac.Sifra;
             naziv = izdavac.Naziv;
             SefId = izdavac.SefId;
-            SefImePrezime = izdavac.Sef is null ? "nema" : $"{izdavac.Sef.Ime} {izdavac.Sef.Prezime}";
+            SefImePrezime = izdavac.Sef is null ? T("None") : $"{izdavac.Sef.Ime} {izdavac.Sef.Prezime}";
             BrojKnjiga = izdavac.Knjige.Count;
             BrojAutora = izdavac.Autori.Count();
         }

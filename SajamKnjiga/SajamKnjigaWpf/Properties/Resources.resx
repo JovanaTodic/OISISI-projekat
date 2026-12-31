@@ -1,0 +1,462 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+	<resheader name="resmimetype">
+		<value>text/microsoft-resx</value>
+	</resheader>
+	<resheader name="version">
+		<value>2.0</value>
+	</resheader>
+	<resheader name="reader">
+		<value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<resheader name="writer">
+		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+	</resheader>
+	<data name="AboutAuthors">
+		<value>Autori:</value>
+	</data>
+	<data name="AboutText">
+		<value>Informacioni sistem uprave sajma knjiga (OISISI 2025/2026).</value>
+	</data>
+	<data name="AboutTitle">
+		<value>O aplikaciji - Sajam knjiga</value>
+	</data>
+	<data name="AboutVersion">
+		<value>Sajam knjiga v1.0</value>
+	</data>
+	<data name="Add">
+		<value>Dodaj</value>
+	</data>
+	<data name="AddAuthor">
+		<value>Dodavanje autora</value>
+	</data>
+	<data name="AddAuthorToBook">
+		<value>Dodaj autora</value>
+	</data>
+	<data name="AddBook">
+		<value>Dodavanje knjige</value>
+	</data>
+	<data name="AddVisitor">
+		<value>Dodavanje posetioca</value>
+	</data>
+	<data name="Address">
+		<value>Adresa</value>
+	</data>
+	<data name="AppName">
+		<value>Sajam knjiga</value>
+	</data>
+	<data name="AskCancelPurchase">
+		<value>Da li ste sigurni da želite da poništite kupovinu?</value>
+	</data>
+	<data name="AskDeleteAuthor">
+		<value>Da li ste sigurni da želite da obrišete autora?</value>
+	</data>
+	<data name="AskDeleteBook">
+		<value>Da li ste sigurni da želite da obrišete knjigu? Biće obrisane i sve njene kupovine.</value>
+	</data>
+	<data name="AskDeleteVisitor">
+		<value>Da li ste sigurni da želite da obrišete posetioca?</value>
+	</data>
+	<data name="AskRemoveAuthor">
+		<value>Da li ste sigurni da želite da uklonite autora?</value>
+	</data>
+	<data name="AskRemoveWish">
+		<value>Da li ste sigurni da želite da uklonite knjigu iz liste želja?</value>
+	</data>
+	<data name="Author">
+		<value>Autor</value>
+	</data>
+	<data name="AuthorReq">
+		<value>Autor *</value>
+	</data>
+	<data name="Authors">
+		<value>Autori</value>
+	</data>
+	<data name="AvgRating">
+		<value>Prosečna ocena</value>
+	</data>
+	<data name="Bio1">
+		<value>Ognjen Ristić - student 1: posetioci, kupovine, izdavači (model, DAO, prikaz, dijalozi).</value>
+	</data>
+	<data name="Bio2">
+		<value>Jovana Todić - student 2: autori, knjige, adrese (model, DAO, prikaz, dijalozi).</value>
+	</data>
+	<data name="BirthDate">
+		<value>Datum rođenja</value>
+	</data>
+	<data name="BirthDateReq">
+		<value>Datum rođenja *</value>
+	</data>
+	<data name="Book">
+		<value>Knjiga</value>
+	</data>
+	<data name="BookPurchase">
+		<value>Kupovina knjige</value>
+	</data>
+	<data name="Books">
+		<value>Knjige</value>
+	</data>
+	<data name="Bought">
+		<value>Kupljene</value>
+	</data>
+	<data name="Cancel">
+		<value>Odustani</value>
+	</data>
+	<data name="CancelPurchase">
+		<value>Poništi kupovinu</value>
+	</data>
+	<data name="CardExists">
+		<value>Broj članske karte već postoji.</value>
+	</data>
+	<data name="CardNo">
+		<value>Broj članske karte</value>
+	</data>
+	<data name="CardNoReq">
+		<value>Broj članske karte *</value>
+	</data>
+	<data name="ChooseAuthor">
+		<value>Odaberi autora</value>
+	</data>
+	<data name="CityReq">
+		<value>Grad *</value>
+	</data>
+	<data name="Close">
+		<value>Zatvori</value>
+	</data>
+	<data name="Code">
+		<value>Šifra</value>
+	</data>
+	<data name="Confirm">
+		<value>Potvrdi</value>
+	</data>
+	<data name="ContactPhoneReq">
+		<value>Kontakt telefon *</value>
+	</data>
+	<data name="CountryReq">
+		<value>Država *</value>
+	</data>
+	<data name="Date">
+		<value>Datum</value>
+	</data>
+	<data name="Delete">
+		<value>Obriši</value>
+	</data>
+	<data name="DeleteAuthor">
+		<value>Brisanje autora</value>
+	</data>
+	<data name="DeleteBook">
+		<value>Brisanje knjige</value>
+	</data>
+	<data name="DeleteVisitor">
+		<value>Brisanje posetioca</value>
+	</data>
+	<data name="EditAuthor">
+		<value>Izmena autora</value>
+	</data>
+	<data name="EditBook">
+		<value>Izmena knjige</value>
+	</data>
+	<data name="EditVisitor">
+		<value>Izmena posetioca</value>
+	</data>
+	<data name="Email">
+		<value>E-mail</value>
+	</data>
+	<data name="Email2Req">
+		<value>Email *</value>
+	</data>
+	<data name="EmailReq">
+		<value>E-mail *</value>
+	</data>
+	<data name="English">
+		<value>Engleski</value>
+	</data>
+	<data name="Error">
+		<value>Greška</value>
+	</data>
+	<data name="ExEmail">
+		<value>Primer: ime@mail.com</value>
+	</data>
+	<data name="ExNumber">
+		<value>Primer: 12, 12a, 5/3, bb</value>
+	</data>
+	<data name="ExPhone">
+		<value>Primer: 060/123-456</value>
+	</data>
+	<data name="ExpShort">
+		<value>Iskustvo</value>
+	</data>
+	<data name="ExperienceReq">
+		<value>Godine iskustva *</value>
+	</data>
+	<data name="FirstName">
+		<value>Ime</value>
+	</data>
+	<data name="FirstNameReq">
+		<value>Ime *</value>
+	</data>
+	<data name="FutureDate">
+		<value>Datum ne može biti u budućnosti</value>
+	</data>
+	<data name="Genre">
+		<value>Žanr</value>
+	</data>
+	<data name="GenreReq">
+		<value>Žanr *</value>
+	</data>
+	<data name="Head">
+		<value>Šef</value>
+	</data>
+	<data name="HeadExperience">
+		<value>Šef mora imati najmanje {0} godina iskustva.</value>
+	</data>
+	<data name="IdCard">
+		<value>Broj lične karte</value>
+	</data>
+	<data name="IdCardReq">
+		<value>Broj lične karte *</value>
+	</data>
+	<data name="IdFormat">
+		<value>5-15 slova, cifara ili crtica</value>
+	</data>
+	<data name="Info">
+		<value>Informacije</value>
+	</data>
+	<data name="Int100">
+		<value>Unesite ceo broj od 0 do 100</value>
+	</data>
+	<data name="IsbnReq">
+		<value>ISBN *</value>
+	</data>
+	<data name="Language">
+		<value>_Jezik</value>
+	</data>
+	<data name="LastName">
+		<value>Prezime</value>
+	</data>
+	<data name="LastNameReq">
+		<value>Prezime *</value>
+	</data>
+	<data name="MenuAbout">
+		<value>_O aplikaciji</value>
+	</data>
+	<data name="MenuClose">
+		<value>_Zatvori</value>
+	</data>
+	<data name="MenuDelete">
+		<value>_Obriši</value>
+	</data>
+	<data name="MenuEdit">
+		<value>_Izmena</value>
+	</data>
+	<data name="MenuEditItem">
+		<value>_Izmeni</value>
+	</data>
+	<data name="MenuFile">
+		<value>_Fajl</value>
+	</data>
+	<data name="MenuHelp">
+		<value>_Pomoć</value>
+	</data>
+	<data name="MenuNew">
+		<value>_Novi</value>
+	</data>
+	<data name="MenuOpen">
+		<value>_Otvori</value>
+	</data>
+	<data name="MenuSave">
+		<value>_Sačuvaj</value>
+	</data>
+	<data name="NeedAuthor">
+		<value>Knjiga mora imati autora.</value>
+	</data>
+	<data name="No">
+		<value>Ne</value>
+	</data>
+	<data name="NoPipe">
+		<value>Znak | nije dozvoljen</value>
+	</data>
+	<data name="None">
+		<value>nema</value>
+	</data>
+	<data name="NumberReq">
+		<value>Broj *</value>
+	</data>
+	<data name="Ok">
+		<value>U redu</value>
+	</data>
+	<data name="OnlyLetters">
+		<value>Dozvoljena su samo slova</value>
+	</data>
+	<data name="PagesReq">
+		<value>Broj strana *</value>
+	</data>
+	<data name="Phone">
+		<value>Telefon</value>
+	</data>
+	<data name="PhoneReq">
+		<value>Telefon *</value>
+	</data>
+	<data name="PickAuthor">
+		<value>Izaberite autora.</value>
+	</data>
+	<data name="PickAuthorDelete">
+		<value>Izaberite autora kojeg želite da obrišete.</value>
+	</data>
+	<data name="PickAuthorEdit">
+		<value>Izaberite autora kojeg želite da izmenite.</value>
+	</data>
+	<data name="PickBook">
+		<value>Izaberite knjigu.</value>
+	</data>
+	<data name="PickBookDelete">
+		<value>Izaberite knjigu koju želite da obrišete.</value>
+	</data>
+	<data name="PickBookEdit">
+		<value>Izaberite knjigu koju želite da izmenite.</value>
+	</data>
+	<data name="PickBookRemove">
+		<value>Izaberite knjigu koju želite da uklonite.</value>
+	</data>
+	<data name="PickPublisherAuthor">
+		<value>Izaberite izdavača i autora.</value>
+	</data>
+	<data name="PickPurchase">
+		<value>Izaberite kupovinu koju želite da poništite.</value>
+	</data>
+	<data name="PickVisitor">
+		<value>Izaberite posetioca.</value>
+	</data>
+	<data name="PickVisitorDelete">
+		<value>Izaberite posetioca kojeg želite da obrišete.</value>
+	</data>
+	<data name="PickVisitorEdit">
+		<value>Izaberite posetioca kojeg želite da izmenite.</value>
+	</data>
+	<data name="Price">
+		<value>Cena</value>
+	</data>
+	<data name="PriceReq">
+		<value>Cena *</value>
+	</data>
+	<data name="Publisher">
+		<value>Izdavač</value>
+	</data>
+	<data name="PublisherHead">
+		<value>Šef izdavača</value>
+	</data>
+	<data name="Publishers">
+		<value>Izdavači</value>
+	</data>
+	<data name="Purchase">
+		<value>Kupovina</value>
+	</data>
+	<data name="PurchaseDateReq">
+		<value>Datum kupovine *</value>
+	</data>
+	<data name="PurchaseFailed">
+		<value>Kupovina nije upisana.</value>
+	</data>
+	<data name="Range15">
+		<value>Unesite broj od 1 do 5</value>
+	</data>
+	<data name="Rating">
+		<value>Ocena</value>
+	</data>
+	<data name="RatingReq">
+		<value>Ocena *</value>
+	</data>
+	<data name="Regular">
+		<value>Redovan</value>
+	</data>
+	<data name="RemoveAuthor">
+		<value>Ukloni autora</value>
+	</data>
+	<data name="RemovingAuthor">
+		<value>Uklanjanje autora</value>
+	</data>
+	<data name="RemovingBook">
+		<value>Uklanjanje knjige</value>
+	</data>
+	<data name="Required">
+		<value>Obavezno polje</value>
+	</data>
+	<data name="SaveTitle">
+		<value>Sačuvaj</value>
+	</data>
+	<data name="Saved">
+		<value>Stanje aplikacije je sačuvano.</value>
+	</data>
+	<data name="SearchBox">
+		<value>Pretraga</value>
+	</data>
+	<data name="SearchButton">
+		<value>Pretraži</value>
+	</data>
+	<data name="SearchHint">
+		<value>Prezime ili prezime, ime</value>
+	</data>
+	<data name="Serbian">
+		<value>Srpski</value>
+	</data>
+	<data name="SetHead">
+		<value>Postavi za šefa izdavača</value>
+	</data>
+	<data name="SoleAuthor">
+		<value>Autor je jedini autor bar jedne knjige i ne može se obrisati.</value>
+	</data>
+	<data name="Spent">
+		<value>Potrošeno</value>
+	</data>
+	<data name="Status">
+		<value>Status</value>
+	</data>
+	<data name="StatusReq">
+		<value>Status *</value>
+	</data>
+	<data name="StreetReq">
+		<value>Ulica *</value>
+	</data>
+	<data name="TipAdd">
+		<value>Dodaj (Ctrl+N)</value>
+	</data>
+	<data name="TipDelete">
+		<value>Obriši (Del)</value>
+	</data>
+	<data name="TipEdit">
+		<value>Izmeni (Ctrl+E)</value>
+	</data>
+	<data name="TipSearch">
+		<value>Pretraži (Ctrl+F)</value>
+	</data>
+	<data name="TipWishAuthors">
+		<value>Autori sa liste želja (Ctrl+W)</value>
+	</data>
+	<data name="Title">
+		<value>Naziv</value>
+	</data>
+	<data name="TitleReq">
+		<value>Naziv *</value>
+	</data>
+	<data name="Visitor">
+		<value>Posetilac</value>
+	</data>
+	<data name="Visitors">
+		<value>Posetioci</value>
+	</data>
+	<data name="WishAuthors">
+		<value>Autori sa liste želja</value>
+	</data>
+	<data name="Wishes">
+		<value>Želje</value>
+	</data>
+	<data name="Year">
+		<value>Godina izdanja</value>
+	</data>
+	<data name="YearReq">
+		<value>Godina izdanja *</value>
+	</data>
+	<data name="Yes">
+		<value>Da</value>
+	</data>
+</root>

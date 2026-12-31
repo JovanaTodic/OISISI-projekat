@@ -4,8 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:SajamKnjigaWpf"
+        xmlns:loc="clr-namespace:SajamKnjigaWpf.Localization"
         mc:Ignorable="d"
-        Title="Sajam Knjiga" Height="450" Width="800"
+        Title="{loc:Loc AppName}" Height="450" Width="800"
         WindowStartupLocation="CenterScreen"
         Background="#F2F8FC">
 
@@ -29,6 +30,8 @@
         <CommandBinding Command="{x:Static local:AppCommands.OpenKnjige}" Executed="OpenKnjige_Executed"/>
         <CommandBinding Command="{x:Static local:AppCommands.OpenIzdavaci}" Executed="OpenIzdavaci_Executed"/>
         <CommandBinding Command="{x:Static local:AppCommands.About}" Executed="About_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.Srpski}" Executed="Srpski_Executed"/>
+        <CommandBinding Command="{x:Static local:AppCommands.Engleski}" Executed="Engleski_Executed"/>
     </Window.CommandBindings>
 
     <Grid>
@@ -41,49 +44,61 @@
 
         <!-- Menu Bar (8.6, #menu_bar) -->
         <Menu Grid.Row="0" x:Name="menuBar" Background="{StaticResource MenuBrush}" Padding="2">
-            <MenuItem Header="_File">
-                <MenuItem Header="_New" Command="{x:Static local:AppCommands.Add}" InputGestureText="Ctrl+N">
+            <MenuItem Header="{loc:Loc MenuFile}">
+                <MenuItem Header="{loc:Loc MenuNew}" Command="{x:Static local:AppCommands.Add}" InputGestureText="Ctrl+N">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Save" Command="{x:Static local:AppCommands.Save}" InputGestureText="Ctrl+S">
+                <MenuItem Header="{loc:Loc MenuSave}" Command="{x:Static local:AppCommands.Save}" InputGestureText="Ctrl+S">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Open">
+                <MenuItem Header="{loc:Loc MenuOpen}">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8E5;"/>
                     </MenuItem.Icon>
-                    <MenuItem Header="Posetioci" Command="{x:Static local:AppCommands.OpenPosetioci}" InputGestureText="Ctrl+1"/>
-                    <MenuItem Header="Autori" Command="{x:Static local:AppCommands.OpenAutori}" InputGestureText="Ctrl+2"/>
-                    <MenuItem Header="Knjige" Command="{x:Static local:AppCommands.OpenKnjige}" InputGestureText="Ctrl+3"/>
-                    <MenuItem Header="Izdavači" Command="{x:Static local:AppCommands.OpenIzdavaci}" InputGestureText="Ctrl+4"/>
+                    <MenuItem Header="{loc:Loc Visitors}" Command="{x:Static local:AppCommands.OpenPosetioci}" InputGestureText="Ctrl+1"/>
+                    <MenuItem Header="{loc:Loc Authors}" Command="{x:Static local:AppCommands.OpenAutori}" InputGestureText="Ctrl+2"/>
+                    <MenuItem Header="{loc:Loc Books}" Command="{x:Static local:AppCommands.OpenKnjige}" InputGestureText="Ctrl+3"/>
+                    <MenuItem Header="{loc:Loc Publishers}" Command="{x:Static local:AppCommands.OpenIzdavaci}" InputGestureText="Ctrl+4"/>
                 </MenuItem>
                 <Separator/>
-                <MenuItem Header="_Close" Command="{x:Static local:AppCommands.Close}" InputGestureText="Ctrl+C">
+                <MenuItem Header="{loc:Loc MenuClose}" Command="{x:Static local:AppCommands.Close}" InputGestureText="Ctrl+C">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8BB;"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="_Edit">
-                <MenuItem Header="_Edit" Command="{x:Static local:AppCommands.Edit}" InputGestureText="Ctrl+E">
+            <MenuItem Header="{loc:Loc MenuEdit}">
+                <MenuItem Header="{loc:Loc MenuEditItem}" Command="{x:Static local:AppCommands.Edit}" InputGestureText="Ctrl+E">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Delete" Command="{x:Static local:AppCommands.Delete}" InputGestureText="Del">
+                <MenuItem Header="{loc:Loc MenuDelete}" Command="{x:Static local:AppCommands.Delete}" InputGestureText="Del">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
-            <MenuItem Header="_Help">
-                <MenuItem Header="_About" Command="{x:Static local:AppCommands.About}" InputGestureText="F1">
+            <MenuItem Header="{loc:Loc MenuHelp}">
+                <MenuItem Header="{loc:Loc MenuAbout}" Command="{x:Static local:AppCommands.About}" InputGestureText="F1">
                     <MenuItem.Icon>
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{loc:Loc Language}">
+                <MenuItem Header="{loc:Loc Serbian}" Command="{x:Static local:AppCommands.Srpski}" InputGestureText="Ctrl+R">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;"/>
+                    </MenuItem.Icon>
+                </MenuItem>
+                <MenuItem Header="{loc:Loc English}" Command="{x:Static local:AppCommands.Engleski}" InputGestureText="Ctrl+L">
+                    <MenuItem.Icon>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE774;"/>
                     </MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
@@ -98,16 +113,16 @@
 
             <ToolBarTray Grid.Column="0" Background="{StaticResource ToolbarBrush}" IsLocked="True">
                 <ToolBar x:Name="toolBar" Background="{StaticResource ToolbarBrush}" MinHeight="32">
-                    <Button Command="{x:Static local:AppCommands.Add}" ToolTip="Dodaj (Ctrl+N)">
+                    <Button Command="{x:Static local:AppCommands.Add}" ToolTip="{loc:Loc TipAdd}">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="16"/>
                     </Button>
-                    <Button Command="{x:Static local:AppCommands.Edit}" ToolTip="Izmeni (Ctrl+E)">
+                    <Button Command="{x:Static local:AppCommands.Edit}" ToolTip="{loc:Loc TipEdit}">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="16"/>
                     </Button>
-                    <Button Command="{x:Static local:AppCommands.Delete}" ToolTip="Obriši (Del)">
+                    <Button Command="{x:Static local:AppCommands.Delete}" ToolTip="{loc:Loc TipDelete}">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="16"/>
                     </Button>
-                    <Button Command="{x:Static local:AppCommands.PosetilacAutori}" ToolTip="Autori sa liste želja (Ctrl+W)">
+                    <Button Command="{x:Static local:AppCommands.PosetilacAutori}" ToolTip="{loc:Loc TipWishAuthors}">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE77B;" FontSize="16"/>
                     </Button>
                 </ToolBar>
@@ -115,8 +130,8 @@
 
             <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0">
                 <TextBox x:Name="txtSearch" Width="170" VerticalContentAlignment="Center"
-                         ToolTip="Pretraga"/>
-                <Button Command="{x:Static local:AppCommands.Search}" ToolTip="Pretraži (Ctrl+F)"
+                        ToolTip="{loc:Loc SearchBox}"/>
+                <Button Command="{x:Static local:AppCommands.Search}" ToolTip="{loc:Loc TipSearch}"
                         Margin="2,0,0,0" Padding="6,2">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;"/>
                 </Button>
@@ -128,47 +143,47 @@
                     Background="{StaticResource CentralBrush}"
                     SelectionChanged="TabControl_SelectionChanged">
 
-            <TabItem x:Name="tabPosetioci" Header="Posetioci">
+            <TabItem x:Name="tabPosetioci" Header="{loc:Loc Visitors}">
                 <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                           ItemsSource="{Binding Posetioci, UpdateSourceTrigger=PropertyChanged}"
                           SelectedItem="{Binding SelectedPosetilac, UpdateSourceTrigger=PropertyChanged}">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Broj članske karte" Binding="{Binding BrojClanskeKarte}" Width="*"/>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaTekst}" Width="2*"/>
-                        <DataGridTextColumn Header="Status" Binding="{Binding StatusTekst}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc CardNo}" Binding="{Binding BrojClanskeKarte}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc FirstName}" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc LastName}" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc Address}" Binding="{Binding AdresaTekst}" Width="2*"/>
+                        <DataGridTextColumn Header="{loc:Loc Status}" Binding="{Binding StatusTekst}" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
 
-            <TabItem x:Name="tabAutori" Header="Autori">
+            <TabItem x:Name="tabAutori" Header="{loc:Loc Authors}">
                 <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                           ItemsSource="{Binding Autori, UpdateSourceTrigger=PropertyChanged}"
                           SelectedItem="{Binding SelectedAutor, UpdateSourceTrigger=PropertyChanged}"
                            Sorting="Autori_Sorting">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
-                        <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="*" CanUserSort="False"/>
-                        <DataGridTextColumn Header="Datum rođenja"
+                        <DataGridTextColumn Header="{loc:Loc FirstName}" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc LastName}" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc IdCard}" Binding="{Binding BrojLicneKarte}" Width="*" CanUserSort="False"/>
+                        <DataGridTextColumn Header="{loc:Loc BirthDate}"
                                             Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="*"  CanUserSort="False"/>
-                        <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*"/>
+                        <DataGridTextColumn Header="{loc:Loc Email}" Binding="{Binding Email}" Width="2*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
 
-            <TabItem x:Name="tabKnjige" Header="Knjige">
+            <TabItem x:Name="tabKnjige" Header="{loc:Loc Books}">
                 <DataGrid AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"
                           ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
                           SelectedItem="{Binding SelectedKnjiga, UpdateSourceTrigger=PropertyChanged}"
                           Sorting="Knjige_Sorting">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="*"/>
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat={}{0:0.00}}" Width="*"/>
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="*"/>
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc Title}" Binding="{Binding Naziv}" Width="2*"/>
+                        <DataGridTextColumn Header="{loc:Loc Price}" Binding="{Binding Cena, StringFormat={}{0:0.00}}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc Year}" Binding="{Binding GodinaIzdanja}" Width="*"/>
+                        <DataGridTextColumn Header="{loc:Loc Genre}" Binding="{Binding Zanr}" Width="*"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </TabItem>

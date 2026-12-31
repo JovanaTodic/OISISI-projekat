@@ -39,4 +39,10 @@ public static class AppCommands
 
     public static readonly RoutedUICommand PosetilacAutori = new("Autori posetioca", "PosetilacAutori", typeof(AppCommands),
     new InputGestureCollection { new KeyGesture(Key.W, ModifierKeys.Control) });
+
+    public static readonly RoutedUICommand Srpski = new("Srpski", "Srpski", typeof(AppCommands),
+    new InputGestureCollection { new KeyGesture(Key.R, ModifierKeys.Control) });
+
+    public static readonly RoutedUICommand Engleski = new("English", "Engleski", typeof(AppCommands),
+    new InputGestureCollection { new KeyGesture(Key.L, ModifierKeys.Control) });
 }
