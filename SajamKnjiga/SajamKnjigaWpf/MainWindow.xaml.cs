@@ -353,4 +353,17 @@ public partial class MainWindow : Window, IObserver
         Knjige.Clear();
         foreach (var k in filtrirane) Knjige.Add(new KnjigaDTO(k));
     }
+
+    private void PosetilacAutori_Executed(object sender, ExecutedRoutedEventArgs e)
+    {
+        var posetilac = _controllers.PosetilacController.GetAllPosetioci()
+            .Find(p => p.Id == SelectedPosetilac?.Id);
+
+        if (tabControl.SelectedItem != tabPosetioci || posetilac is null)
+        {
+            MessageBox.Show(this, "Izaberite posetioca.", "Autori sa liste želja");
+            return;
+        }
+        new PosetilacAutoriWindow(posetilac) { Owner = this }.ShowDialog();
+    }
 }

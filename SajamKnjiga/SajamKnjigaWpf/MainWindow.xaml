@@ -17,6 +17,7 @@
     </Window.Resources>
 
     <Window.CommandBindings>
+        <CommandBinding Command="{x:Static local:AppCommands.PosetilacAutori}" Executed="PosetilacAutori_Executed"/>
         <CommandBinding Command="{x:Static local:AppCommands.Add}" Executed="Add_Executed"/>
         <CommandBinding Command="{x:Static local:AppCommands.Edit}" Executed="Edit_Executed"/>
         <CommandBinding Command="{x:Static local:AppCommands.Delete}" Executed="Delete_Executed"/>
@@ -105,6 +106,9 @@
                     </Button>
                     <Button Command="{x:Static local:AppCommands.Delete}" ToolTip="Obriši (Del)">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="16"/>
+                    </Button>
+                    <Button Command="{x:Static local:AppCommands.PosetilacAutori}" ToolTip="Autori sa liste želja (Ctrl+W)">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE77B;" FontSize="16"/>
                     </Button>
                 </ToolBar>
             </ToolBarTray>

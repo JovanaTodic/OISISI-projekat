@@ -36,4 +36,7 @@ public static class AppCommands
 
     public static readonly RoutedUICommand About = new("About", "About", typeof(AppCommands),
         new InputGestureCollection { new KeyGesture(Key.F1) });
+
+    public static readonly RoutedUICommand PosetilacAutori = new("Autori posetioca", "PosetilacAutori", typeof(AppCommands),
+    new InputGestureCollection { new KeyGesture(Key.W, ModifierKeys.Control) });
 }
