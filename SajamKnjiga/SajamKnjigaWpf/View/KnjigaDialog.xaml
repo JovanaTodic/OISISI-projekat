@@ -21,6 +21,7 @@
             <RowDefinition/>
             <RowDefinition/>
             <RowDefinition/>
+            <RowDefinition/>
         </Grid.RowDefinitions>
 
         <TextBlock Grid.Row="0" Text="{loc:Loc IsbnReq}" Margin="0,6,10,6"/>
@@ -49,10 +50,14 @@
                    ToolTip="{loc:Loc AddAuthorToBook}" Click="DodajAutora_Click"/>
             <TextBox x:Name="txtAutor" IsReadOnly="True" Padding="3"/>
         </DockPanel>
+        <TextBlock Grid.Row="7" Text="{loc:Loc Publisher}" Margin="0,6,10,6"/>
+        <ComboBox Grid.Row="7" Grid.Column="1" x:Name="cbIzdavac" Margin="0,4"
+          DisplayMemberPath="Naziv" SelectedValuePath="Id"
+          SelectedValue="{Binding Knjiga.IzdavacId}"/>
 
-        <StackPanel Grid.Row="7" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+        <StackPanel Grid.Row="8" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
             <Button Content="{loc:Loc Cancel}" Width="90" Padding="4" IsCancel="True" Margin="0,0,8,0"/>
-            <Button x:Name="btnPotvrdi" Content="{loc:Loc Confirm}" Width="90" Padding="4" IsDefault="True" Click="Potvrdi_Click"/>
+            <Button x:Name="btnPotvrdi" IsEnabled="{Binding Knjiga.IsValid}" Content="{loc:Loc Confirm}" Width="90" Padding="4" IsDefault="True" Click="Potvrdi_Click"/>
         </StackPanel>
     </Grid>
 </Window>

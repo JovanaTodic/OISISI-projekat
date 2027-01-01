@@ -15,6 +15,9 @@ namespace SajamKnjigaWpf;
 
 public partial class MainWindow : Window, IObserver
 {
+    private int _stranaAutori = 1;
+
+    private int _stranaKnjige = 1;
     public ObservableCollection<PosetilacDTO> Posetioci { get; set; }
     public ObservableCollection<AutorDTO> Autori { get; set; }
     public ObservableCollection<KnjigaDTO> Knjige { get; set; }
@@ -266,6 +269,7 @@ public partial class MainWindow : Window, IObserver
     private void Search_Executed(object sender, ExecutedRoutedEventArgs e)
     {
         string query = txtSearch.Text.Trim();
+        _stranaAutori = _stranaKnjige = 1;
         if (tabControl.SelectedItem == tabPosetioci)
         {
             Posetioci.Clear();
@@ -344,8 +348,13 @@ public partial class MainWindow : Window, IObserver
             (delovi.Length < 1 || a.Prezime.Contains(delovi[0], StringComparison.OrdinalIgnoreCase)) &&
             (delovi.Length < 2 || a.Ime.Contains(delovi[1], StringComparison.OrdinalIgnoreCase)));
 
+        var lista = filtrirani.ToList();
+        int brojStranica = Math.Max(1, (lista.Count + 15) / 16);
+        _stranaAutori = Math.Clamp(_stranaAutori, 1, brojStranica);
+
         Autori.Clear();
-        foreach (var a in filtrirani) Autori.Add(new AutorDTO(a));
+        foreach (var a in lista.Skip((_stranaAutori - 1) * 16).Take(16))
+            Autori.Add(new AutorDTO(a));
     }
 
     private string _upitKnjige = "";
@@ -357,8 +366,12 @@ public partial class MainWindow : Window, IObserver
             k.Naziv.Contains(_upitKnjige, StringComparison.OrdinalIgnoreCase) ||
             k.Isbn.Contains(_upitKnjige, StringComparison.OrdinalIgnoreCase));
 
+        var lista = filtrirane.ToList();
+        _stranaKnjige = Math.Clamp(_stranaKnjige, 1, Math.Max(1, (lista.Count + 15) / 16));
+
         Knjige.Clear();
-        foreach (var k in filtrirane) Knjige.Add(new KnjigaDTO(k));
+        foreach (var k in lista.Skip((_stranaKnjige - 1) * 16).Take(16))
+            Knjige.Add(new KnjigaDTO(k));
     }
 
     private void PosetilacAutori_Executed(object sender, ExecutedRoutedEventArgs e)
@@ -372,6 +385,15 @@ public partial class MainWindow : Window, IObserver
             return;
         }
         new PosetilacAutoriWindow(posetilac) { Owner = this }.ShowDialog();
+    }
+
+    private void Prethodna_Click(object sender, RoutedEventArgs e) => PromijeniStranu(-1);
+    private void Sljedeca_Click(object sender, RoutedEventArgs e) => PromijeniStranu(1);
+
+    private void PromijeniStranu(int pomak)
+    {
+        if (tabControl.SelectedItem == tabAutori) { _stranaAutori += pomak; PrikaziAutore(); }
+        if (tabControl.SelectedItem == tabKnjige) { _stranaKnjige += pomak; PrikaziKnjige(); }
     }
 
     private void Srpski_Executed(object sender, ExecutedRoutedEventArgs e)

@@ -61,16 +61,38 @@ namespace SajamKnjigaWpf.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Autori:.
+        ///   Looks up a localized string similar to • Posjetioci, kupovine i izdavači
+        ///• Menu bar i status bar
+        ///• Dodavanje i izmjena knjiga
+        ///• Kupljene knjige i dodavanje na listu želja
+        ///• Pretraga i sortiranje posjetilaca
+        ///• Knjige autora i šef izdavača
+        ///• Posjetioci po autoru i po knjigama
+        ///• Autori izdavača.
         /// </summary>
-        internal static string AboutAuthors {
+        internal static string AboutTasks1 {
             get {
-                return ResourceManager.GetString("AboutAuthors", resourceCulture);
+                return ResourceManager.GetString("AboutTasks1", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Informacioni sistem uprave sajma knjiga (OISISI 2025/2026)..
+        ///   Looks up a localized string similar to • Autori, knjige i adrese
+        ///• Glavni prozor i toolbar
+        ///• Lista želja i upis kupovine
+        ///• Pretraga i sortiranje autora i knjiga
+        ///• Autori na knjizi
+        ///• Autori sa liste želja i knjige izdavača
+        ///• Zajedničko: lokalizacija.
+        /// </summary>
+        internal static string AboutTasks2 {
+            get {
+                return ResourceManager.GetString("AboutTasks2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Desktop aplikacija za upravu sajma knjiga, rađena za predmet OISISI (2026/2027). Napisana je u jeziku C# sa WPF interfejsom, po MVC šablonu. Omogućava rad sa posjetiocima, autorima, knjigama, izdavačima i kupovinama. Podaci se čuvaju u tekstualnim datotekama, a interfejs je na srpskom i engleskom jeziku..
         /// </summary>
         internal static string AboutText {
             get {
@@ -84,15 +106,6 @@ namespace SajamKnjigaWpf.Properties {
         internal static string AboutTitle {
             get {
                 return ResourceManager.GetString("AboutTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sajam knjiga v1.0.
-        /// </summary>
-        internal static string AboutVersion {
-            get {
-                return ResourceManager.GetString("AboutVersion", resourceCulture);
             }
         }
         
@@ -250,7 +263,7 @@ namespace SajamKnjigaWpf.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Ognjen Ristić - student 1: posetioci, kupovine, izdavači (model, DAO, prikaz, dijalozi)..
+        ///   Looks up a localized string similar to Student Fakulteta tehničkih nauka.
         /// </summary>
         internal static string Bio1 {
             get {
@@ -259,7 +272,7 @@ namespace SajamKnjigaWpf.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Jovana Todić - student 2: autori, knjige, adrese (model, DAO, prikaz, dijalozi)..
+        ///   Looks up a localized string similar to Student Fakulteta tehničkih nauka.
         /// </summary>
         internal static string Bio2 {
             get {
@@ -696,6 +709,15 @@ namespace SajamKnjigaWpf.Properties {
         internal static string Int100 {
             get {
                 return ResourceManager.GetString("Int100", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knjiga sa tim ISBN brojem već postoji..
+        /// </summary>
+        internal static string IsbnExists {
+            get {
+                return ResourceManager.GetString("IsbnExists", resourceCulture);
             }
         }
         

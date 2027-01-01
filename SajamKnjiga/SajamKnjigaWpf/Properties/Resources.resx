@@ -12,17 +12,8 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
-	<data name="AboutAuthors">
-		<value>Autori:</value>
-	</data>
-	<data name="AboutText">
-		<value>Informacioni sistem uprave sajma knjiga (OISISI 2025/2026).</value>
-	</data>
 	<data name="AboutTitle">
 		<value>O aplikaciji - Sajam knjiga</value>
-	</data>
-	<data name="AboutVersion">
-		<value>Sajam knjiga v1.0</value>
 	</data>
 	<data name="Add">
 		<value>Dodaj</value>
@@ -74,12 +65,6 @@
 	</data>
 	<data name="AvgRating">
 		<value>Prosečna ocena</value>
-	</data>
-	<data name="Bio1">
-		<value>Ognjen Ristić - student 1: posetioci, kupovine, izdavači (model, DAO, prikaz, dijalozi).</value>
-	</data>
-	<data name="Bio2">
-		<value>Jovana Todić - student 2: autori, knjige, adrese (model, DAO, prikaz, dijalozi).</value>
 	</data>
 	<data name="BirthDate">
 		<value>Datum rođenja</value>
@@ -459,4 +444,36 @@
 	<data name="Yes">
 		<value>Da</value>
 	</data>
+	<data name="IsbnExists">
+		<value>Knjiga sa tim ISBN brojem već postoji.</value>
+	</data>
+	<data name="AboutText" xml:space="preserve">
+		<value>Desktop aplikacija za upravu sajma knjiga, rađena za predmet OISISI (2026/2027). Napisana je u jeziku C# sa WPF interfejsom, po MVC šablonu. Omogućava rad sa posjetiocima, autorima, knjigama, izdavačima i kupovinama. Podaci se čuvaju u tekstualnim datotekama, a interfejs je na srpskom i engleskom jeziku.</value>
+	</data>
+	<data name="Bio1" xml:space="preserve">
+		<value>Student Fakulteta tehničkih nauka</value>
+	</data>	
+	<data name="Bio2" xml:space="preserve">
+		<value>Student Fakulteta tehničkih nauka</value>
+	</data>
+	<data name="AboutTasks1" xml:space="preserve">
+		<value>• Posjetioci, kupovine i izdavači
+• Menu bar i status bar
+• Dodavanje i izmjena knjiga
+• Kupljene knjige i dodavanje na listu želja
+• Pretraga i sortiranje posjetilaca
+• Knjige autora i šef izdavača
+• Posjetioci po autoru i po knjigama
+• Autori izdavača</value>
+	</data>
+	<data name="AboutTasks2" xml:space="preserve">
+		<value>• Autori, knjige i adrese
+• Glavni prozor i toolbar
+• Lista želja i upis kupovine
+• Pretraga i sortiranje autora i knjiga
+• Autori na knjizi
+• Autori sa liste želja i knjige izdavača
+• Zajedničko: lokalizacija</value>
+	</data>
+
 </root>

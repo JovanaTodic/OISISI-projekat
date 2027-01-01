@@ -12,17 +12,8 @@
 	<resheader name="writer">
 		<value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
 	</resheader>
-	<data name="AboutAuthors">
-		<value>Authors:</value>
-	</data>
-	<data name="AboutText">
-		<value>Information system for book fair management (OISISI 2025/2026).</value>
-	</data>
 	<data name="AboutTitle">
 		<value>About - Book Fair</value>
-	</data>
-	<data name="AboutVersion">
-		<value>Book Fair v1.0</value>
 	</data>
 	<data name="Add">
 		<value>Add</value>
@@ -74,12 +65,6 @@
 	</data>
 	<data name="AvgRating">
 		<value>Average rating</value>
-	</data>
-	<data name="Bio1">
-		<value>Ognjen Ristić - student 1: visitors, purchases, publishers (model, DAO, views, dialogs).</value>
-	</data>
-	<data name="Bio2">
-		<value>Jovana Todić - student 2: authors, books, addresses (model, DAO, views, dialogs).</value>
 	</data>
 	<data name="BirthDate">
 		<value>Date of birth</value>
@@ -458,5 +443,36 @@
 	</data>
 	<data name="Yes">
 		<value>Yes</value>
+	</data>
+	<data name="IsbnExists">
+		<value>A book with this ISBN already exists.</value>
+	</data>
+	<data name="AboutText" xml:space="preserve">
+		<value>A desktop application for book fair management, made for the OISISI course (2026/2027). It is written in C# with a WPF interface, following the MVC pattern. It manages visitors, authors, books, publishers and purchases. Data is stored in text files, and the interface is available in Serbian and English.</value>
+	</data>
+	<data name="Bio1" xml:space="preserve">
+		<value>Student at the Faculty of Technical Sciences</value>
+	</data>
+	<data name="Bio2" xml:space="preserve">
+		<value>Student at the Faculty of Technical Sciences</value>
+	</data>
+	<data name="AboutTasks1" xml:space="preserve">
+		<value>• Visitors, purchases and publishers
+• Menu bar and status bar
+• Adding and editing books
+• Purchased books and adding to the wish list
+• Searching and sorting visitors
+• Author's books and head of publisher
+• Visitors by author and by books
+• Publisher's authors</value>
+	</data>
+	<data name="AboutTasks2" xml:space="preserve">
+		<value>• Authors, books and addresses
+• Main window and toolbar
+• Wish list and recording purchases
+• Searching and sorting authors and books
+• Book authors
+• Wish list authors and publisher's books
+• Shared: localization</value>
 	</data>
 </root>

@@ -198,6 +198,12 @@
             <StatusBarItem HorizontalAlignment="Right">
                 <TextBlock x:Name="txtStatusClock"/>
             </StatusBarItem>
+            <StatusBarItem>
+                <StackPanel Orientation="Horizontal" Margin="20,0">
+                    <Button Content="&lt;" Width="30" Click="Prethodna_Click"/>
+                    <Button Content="&gt;" Width="30" Click="Sljedeca_Click"/>
+                </StackPanel>
+            </StatusBarItem>
         </StatusBar>
     </Grid>
 </Window>

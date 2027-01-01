@@ -18,7 +18,8 @@ public partial class KnjigaDialog : Window
         InitializeComponent();
         _controllers = controllers;
         _izmena = zaIzmenu != null;
-        Knjiga = zaIzmenu ?? new KnjigaDTO();
+        Knjiga = zaIzmenu?.Clone() ?? new KnjigaDTO();
+        cbIzdavac.ItemsSource = controllers.IzdavacController.GetAllIzdavaci();
         DataContext = this;
         Title = _izmena ? T("EditBook") : T("AddBook");
         var postojeca = controllers.KnjigaController.GetAllKnjige().Find(k => k.Id == Knjiga.Id);
@@ -28,6 +29,12 @@ public partial class KnjigaDialog : Window
 
     private void Potvrdi_Click(object sender, RoutedEventArgs e)
     {
+        if (_controllers.KnjigaController.IsbnPostoji(Knjiga.Isbn, Knjiga.Id))
+        {
+            MessageBox.Show(this, T("IsbnExists"), Title);
+            return;
+        }
+
         if (_autori.Count == 0)
         {
             MessageBox.Show(this, T("NeedAuthor"), Title);
